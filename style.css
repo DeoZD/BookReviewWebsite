@@ -1,0 +1,44 @@
+*{
+    text-decoration: none;
+}
+.navbar{
+    background: rgba(255,245,208,1);
+    font-family: "EB Garamond";
+    padding-right:15px;
+    padding-left: 15px;
+}
+
+.navdiv{
+    display: flex; 
+    align-items:center;
+}
+
+.logo{
+   }
+
+.logo a{
+    font-size: 40px;
+    font-weight: 600;
+    color: rgb(142, 189, 157);
+
+}
+
+li{
+    list-style:none;
+    display: inline-block;
+}
+
+li a{
+    color: rgb(142, 189, 157);
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 25px;
+}
+
+button{
+    background-color:  rgba(250,213,100,1);
+    margin-left: 10px; 
+    border-color:  rgba(250,213,100,1);
+    padding: 10;
+}
+
