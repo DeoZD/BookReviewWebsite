@@ -2,25 +2,26 @@
 <html>
     <head>
         <title>Betterbookd</title>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="styles/global.css">
+        <link rel="stylesheet" href="styles/bookpage.css" />
         <style>
             @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
         </style>
     </head>
     <body>
-        <nav class="navbar">
-            <div class="navdiv">
-                <div class="logo"><a href="#">Betterbookd</a></div>
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Browse</a></li>
-                    <li><a href="#">Profile</a></li>
-                    <li><a href="#">About</a></li>
-                </ul>
+        <div class="navbar-container">
+            <header class="navbar container">
+              <a href="#" class="logo">better<span>bookd</span></a>
+      
+              <nav>
+                <a href="#">Home</a>
+                <a href="/explore.html">Explore</a>
+                <a href="#">Profile</a> 
                 <button class="account-btn"><a href="#">Sign up</a></button>
                 <button class="account-btn"><a href="#">Log in</a></button>
-            </div>
-        </nav>
+              </nav> 
+            </header>
+          </div>
 
         <table class="all-content">
             <tr>
@@ -75,13 +76,36 @@
             </tr>
         </table>
 
-        <div class="footer">
-            <ul>
-                <li><a href="">Home</a></li>
-                <li><a href="">Profile</a></li>
-                <li><a href="">About</a></li>
-                <li><a href="">Contact Us</a></li>
-            </ul>
+    <footer>
+        <div class="container">
+          <nav>
+            <a href="#">Home</a>
+            <a href="/explore.html">Explore</a>
+            <a href="#">Profile</a>
+          </nav>
+  
+          <p class="copyright">&copy; 2025 Betterbookd</p>
         </div>
+      </footer>
     </body>
+
+    <script>
+        const books = {
+            1: { title: "Harry Potter and The Philosopher's Stone", author: "J.K. Rowling", cover: "assets/harry-potter-and-the-philosopher's-stone.webp", summary: "Turning the envelope over, his hand trembling, Harry saw a purple wax seal bearing a coat of arms; a lion, an eagle, a badger and a snake surrounding a large letter 'H'. Harry Potter has never even heard of Hogwarts when the letters start dropping on the doormat at number four, Privet Drive. Addressed in green ink on yellowish parchment with a purple seal, they are swiftly confiscated by his grisly aunt and uncle. Then, on Harry's eleventh birthday, a great beetle-eyed giant of a man called Rubeus Hagrid bursts in with some astonishing news: Harry Potter is a wizard, and he has a place at Hogwarts School of Witchcraft and Wizardry. An incredible adventure is about to begin!" },
+            2: { title: "The Hobbit", author: "J.R.R Tolkien", cover: "assets/the-hobbit.webp", summary: "In a hole in the ground there lived a hobbit. Not a nasty, dirty, wet hole, filled with the ends of worms and an oozy smell, nor yet a dry, bare, sandy hole with nothing in it to sit down on or to eat: it was a hobbit-hole, and that means comfort. Written for J.R.R. Tolkien’s own children, The Hobbit met with instant critical acclaim when it was first published in 1937. Now recognized as a timeless classic, this introduction to the hobbit Bilbo Baggins, the wizard Gandalf, Gollum, and the spectacular world of Middle-earth recounts of the adventures of a reluctant hero, a powerful and dangerous ring, and the cruel dragon Smaug the Magnificent. The text in this 372-page paperback edition is based on that first published in Great Britain by Collins Modern Classics (1998), and includes a note on the text by Douglas A. Anderson (2001)." },
+            5: { title: "To Kill a Mockingbird", author: "Harper Lee", cover: "assets/to-kill-a-mockingbird.png", summary: "A powerful novel about racial injustice." }
+        };
+    
+        const params = new URLSearchParams(window.location.search);
+        const bookId = params.get("id");
+
+        if (books[bookId]) {
+            document.querySelector(".book-info h2").innerText = books[bookId].title;
+            document.querySelector(".author").innerText = books[bookId].author;
+            document.querySelector(".photo img").src = books[bookId].cover;
+            document.querySelector("#summary + .paragraph").innerText = books[bookId].summary;
+        } else {
+            document.querySelector(".book-info").innerHTML = "<h2>Book Not Found</h2>";
+        }
+    </script>
 </html>

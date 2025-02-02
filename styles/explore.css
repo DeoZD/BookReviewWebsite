@@ -1,0 +1,51 @@
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .search-container input {
+    flex: 1;
+  }
+  
+  .search-container .actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .book-list {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  
+  .book-card .cover {
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 0.697 / 1;
+  }
+  
+  .book-card .title {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .book-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .book-list {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  
