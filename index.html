@@ -3,64 +3,85 @@
     <head>
         <title>Betterbookd</title>
         <link rel="stylesheet" href="style.css">
-            <style>
+        <style>
             @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
-            </style>
+        </style>
     </head>
     <body>
-        <nav class = "navbar">
-            <div class = "navdiv">
+        <nav class="navbar">
+            <div class="navdiv">
                 <div class="logo"><a href="#">Betterbookd</a></div>
                 <ul>
-                      <li><a href="#">Home</a></li>
+                    <li><a href="#">Home</a></li>
                     <li><a href="#">Browse</a></li>
                     <li><a href="#">Profile</a></li>
                     <li><a href="#">About</a></li>
-                    <button class = "account-btn"><a href="#"> Sign up </a></button>
-                    <button class = "account-btn"><a href="#"> Login in </a></button>
                 </ul>
+                <button class="account-btn"><a href="#">Sign up</a></button>
+                <button class="account-btn"><a href="#">Log in</a></button>
             </div>
         </nav>
+
         <table class="all-content">
             <tr>
-                <td class = "photo-div">
-                    <div class = "photo">
-                        <img src="" alt="book-cover">
-                        <div class = "subhead">Publisher:</span>
-                        <div class = "subhead">Date Published:</span>
+                <td class="photo-div">
+                    <div class="photo">
+                        <img src="placeholder.jpg" alt="book-cover">
                     </div>
+                    <br>
+                    <div class="subhead">Publisher:</div>
+                    <div class="subhead">Date Published:</div>
                 </td>
-                <td id = "page-content">
-                    <table class = "info-panel"></div>
-                        <div class = "book-info">
-                            <h2> Title </h2>
-                            <h3 id = "subhead"> Author </h3>
-                                <div class = "stat-box">
-                                    <h3 class="heading">Rating</h3>
+                <td>
+                    <div id="page-content">
+                        <div class="info-panel">
+                            <div class="book-info">
+                                <h2>Title</h2>
+                                <h3 class="author">Author</h3>
+                                <div class="stat-box">
+                                    <div class="star-rating">
+                                        ★★★★☆ 
+                                    </div>
                                 </div>
-                            <h3 id = "author"> Summary </h3>
-                            <span class = "paragraph">Set amid the austere beauty of the North Carolina coast begins the story of Noah Calhoun, a rural Southerner recently returned from the Second World War. Noah is restoring a plantation home to its former glory, and he is haunted by images of the beautiful girl he met fourteen years earlier, a girl he loved like no other. Unable to find her, yet unwilling to forget the summer they spent together, Noah is content to live with only memories...until she unexpectedly returns to his town to see him once again. </span>
+                                <h3 id="summary">Summary</h3>
+                                <span class="paragraph">
+                                    Set amid the austere beauty of the Summaria coast begins the story of Sam Mary, a rural Summarier recently returned from the Second Summary War.Sam is restoring a summary home to its former glory, and he is haunted by images of the beautiful girl he met fourteen years earlier, a girl he loved like no other. Unable to find her, yet unwilling to forget the summer they spent together, Sam is content to live with only memories... until she unexpectedly returns to his town to see him once again.
+                                </span>
+                            </div>
                         </div>
-                    </table>
-                    <div class = "reviews-panel">
-                        <div class = "write-review">
-                                <h2>User Reviews</h2>
-                                <div class = "user-review">
-                                    <span class = "username">Username <i>@username123</i></span>
-                                    <span class = "paragraph"> I think this review is a review whic talks about the book. I think the book is , yes a book but more importantly a notbook.</span>
-                                </div>
-                        </div>
-                    </div>
-                </td>
-        </table>
-    <div class="footer">
-        <ul>
-            <li><a href="">Home</a></li>
-            <li><a href="">Profile</a></li>
-            <li><a href="">About</a></li>
-            <li><a href="">Contact Us</a></li>
-        </ul>
 
-    </div>
+                        <div class="reviews-panel">
+                            <div class="write-review">
+                                <h2 class="write-review table">Write a Review</label>
+                                <textarea class="reviewbox" id="freview" name="freview" placeholder="What did you think of this book?"></textarea>
+                                <button type="submit" class="submit-btn">Submit</button>
+                            </div>
+                            <div class="user-reviews">
+                                <h2>User Reviews</h2>
+                                <div class="user-review">
+                                    <img src="profile-placeholder.jpg" alt="User Profile" class="profile-pic">
+                                    <div class="review-content">
+                                        <span class="username">Username <i>@username123</i></span>
+                                        <p class="paragraph">
+                                            I think this review is a review which talks about the book. I think the book is, yes, a book but more importantly, a review.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="footer">
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">Profile</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Contact Us</a></li>
+            </ul>
+        </div>
     </body>
 </html>
