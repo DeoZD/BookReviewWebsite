@@ -84,6 +84,7 @@
   
   .navbar-container {
     background-color: var(--color-barley);
+
   }
   
   .navbar {
@@ -98,8 +99,14 @@
   
   .navbar .logo {
     font-size: 1.5rem;
+    
   }
   
+  .navbar img {
+    width:30px;
+    margin:3px;
+  }
+
   .navbar .logo span {
     font-weight: bold;
   }

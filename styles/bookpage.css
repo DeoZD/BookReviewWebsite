@@ -2,9 +2,10 @@
 
 *{
     text-decoration: none;
-    box-sizing: 0;
 }
-
+.all-content{
+    margin: 3% 20%;
+}
 
 .photo{
     width: 225px;
@@ -15,6 +16,7 @@
 }
 
 .photo-div{
+
     width:255px;
     text-align:center;
     border-width: 0 1px 0 0;
@@ -28,37 +30,61 @@
     object-fit:cover;
 }
 
-
-
-
-.account-btn{
-    background-color:  rgba(250,213,100,1);
-    margin-left: 10px; 
-    border-color:  rgba(250,213,100,1);
-    padding: 10;
+.info-panel{
+    display: block;
 }
-
 
 
 .star-rating {
-    font-size: 30px;
+    font-size: 40px;
     color: gold; 
     letter-spacing: 2px;
+    margin-top:0px;
+    margin-bottom: 2px;
+
+}
+.user-rating {
+    font-size: 40px;
+    color: gray; 
+    letter-spacing: 2px;
+    margin-top:0px;
+    margin-bottom: 2px;
+    cursor: pointer;
 }
 
+.star-rating .star {
+    transition: color 0.2s;
+}
+
+.star-rating .star:hover,
+.star-rating .star.active {
+    color: #f5c518; /* Highlighted stars */
+}
 
 .subhead{
-    text-align:justify;
+    display:block;
+    text-align: left;
+    font-style:italic;
+}
+
+.title{
+    font-size: 2.7rem;
+    margin-top:0px;
+    margin-bottom: 2px;
 }
 
 .author{
     color:rgb(142, 189, 157);
+    font-size: 2.5rem;
+    margin-top: 2px;
+    margin-bottom: 1px;
+    font-style:italic;
 }
 
-
-
-.all-content{
-    margin: auto 10%;
+.book-info h2{
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size:1.5rem;
 }
 
 .write-review label {
@@ -79,8 +105,6 @@
 .user-review {
     display: flex; 
     align-items: center; 
-    gap: 10px; 
-    margin-bottom: 15px;
 }
 
 .profile-pic {
