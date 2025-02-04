@@ -1,0 +1,11 @@
+.LoginSite {
+    border: 2px solid black;
+    padding: 100px;
+    justify-content: center;
+}
+
+.LoginSite form {
+    border: 2px solid black;
+    padding: 100px;
+    justify-content: center;
+}

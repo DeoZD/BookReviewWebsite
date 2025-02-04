@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+* {
+    text-decoration: none;
+    box-sizing: 0;
+}
+
+.navbar {
+    background: rgba(255,245,208,1);
+    font-family: "EB Garamond";
+    padding-right:15px;
+    padding-left: 15px;
+
+}
+
+.navdiv {
+    display: flex; 
+    align-items:center;
+}
+
+.logo a {
+    font-size: 40px;
+    font-weight: 600;
+    color: rgb(142, 189, 157);
+}
+
+.HomePageContent {
+    font-size: 60px;
+    font-weight: 600;
+    color: rgb(142, 189, 157);
+    text-align: center;
+    border: 2px solid black;
+    background-image: url(assets/HomePageBackground.png);
+    background-repeat: no-repeat;
+    background-size: 1920px 473px;
+}
+
+.subhead{
+    text-align:justify;
+}
+
+.footer{
+    background-color: #1B4750;
+    width: 100%;
+    height: 2.5 rem;
+    padding-bottom: 2.5 rem;
+    min-height: 10vh;
+    display: flex;
+    justify-content: center;
+    position:absolute;
+    bottom:0;
+}
+
+.footer ul li {
+    padding: 25px;
+}
+
+.navdiv ul button {
+    font-family: "EB Garamond", serif;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: var(--color-rhino);
+    color: white;
+    cursor: pointer;
+}
+
+#RecommendMessage {
+    border: 2px solid black;
+    border-top: 0px;
+    background: rgba(255,245,208,1);
+}
+
+#RecommendMessage p {
+    color: rgb(142, 189, 157);
+    font-size: 18px;
+    font-weight: bold;
+    font-family: "EB Garamond";
+    margin-right: 25px;
+    text-align: center;
+}
+
