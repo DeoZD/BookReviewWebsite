@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Betterbookd Profile</title>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/profile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+      rel="stylesheet"
+    />
+</head>
+<body>
+    <div class="navbar-container">
+        <header class="navbar container">
+            <a href="#" class="logo">better<span>bookd</span></a>
+
+            <nav>
+            <a href="#">Home</a>
+            <a href="/explore.html">Explore</a>
+            <a href="/profile.html">Profile</a>
+            </nav>
+        </header>
+    </div>
+
+    <div class="profile-layout">
+        <div class="profile-container">
+            <div class="profile-main">
+                <img src="assets/profile.jpg" alt="Profile Photo" class="profile-photo">
+                <div class="profile-info">
+                    <div class="profile-name">Juan Dela Cruz</div>
+                    <div class="bio">Avid book lover and reviewer.</div>
+                    <div class="profile-stats">
+                        <span><b>Books Read:</b> 3</span>
+                        <span><b>Books Reviewed:</b> 3</span>
+                        <span><b>Pending Reads:</b> 3</span>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="profile-content">
+                <div class="section-title"><b>Books Read</b></div>
+                <ul class="books">
+                    <li class="book-item">
+                        <img src="assets/the-great-gatsby.webp" alt="The Great Gatsby" class="book-cover">
+                        <span class="book-title">The Great Gatsby</span>
+                    </li>
+                    <li class="book-item">
+                        <img src="assets/to-kill-a-mockingbird.png" alt="To Kill a Mockingbird" class="book-cover">
+                        <span class="book-title">To Kill a Mockingbird</span>
+                    </li>
+                    <li class="book-item">
+                        <img src="assets/the-hobbit.webp" alt="The Hobbit" class="book-cover">
+                        <span class="book-title">The Hobbit</span>
+                    </li>
+                </ul>
+                
+                <div class="section-title"><b>Reviews</b></div>
+                <ul class="reviews">
+                    <li class="review-item" onclick="toggleReview('review1')">
+                        "The Great Gatsby" - 5/5
+                        <div id="review1" class="review-content">A masterpiece about the American Dream, wealth, and tragedy.</div>
+                    </li>
+                    <li class="review-item" onclick="toggleReview('review2')">
+                        "To Kill a Mockingbird" - 4.5/5
+                        <div id="review2" class="review-content">A touching novel about racial injustice and morality.</div>
+                    </li>
+                    <li class="review-item" onclick="toggleReview('review3')">
+                        "The Hobbit" - 4.5/5
+                        <div id="review3" class="review-content">A thrilling adventure through Middle-earth with Bilbo Baggins.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="plan-to-read">
+            <div class="section-title"><b>Plan to Read:</b></div>
+            <div class="pending-books">
+                <div class="book-card">
+                    <img src="assets/harry-potter-and-the-philosopher's-stone.webp" alt="Harry Potter" class="book-cover">
+                    <div class="book-title">Harry Potter and the Philosopher's Stone</div>
+                </div>
+    
+                <div class="book-card">
+                    <img src="assets/the-catcher-in-the-rye.webp" alt="The Catcher in the Rye" class="book-cover">
+                    <div class="book-title">The Catcher in the Rye</div>
+                </div>
+    
+                <div class="book-card">
+                    <img src="assets/the-grey-wolf.jpg" alt="The Grey Wolf" class="book-cover">
+                    <div class="book-title">The Grey Wolf</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+          <nav>
+            <a href="#">Home</a>
+            <a href="/explore.html">Explore</a>
+            <a href="/profile.html">Profile</a>
+          </nav>
+  
+          <p class="copyright">&copy; 2021 Betterbookd</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleReview(reviewId) {
+            var review = document.getElementById(reviewId);
+            if (review.style.display === "block") {
+                review.style.display = "none";
+            } else {
+                review.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
