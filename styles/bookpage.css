@@ -35,32 +35,6 @@
 }
 
 
-.star-rating {
-    font-size: 40px;
-    color: gold; 
-    letter-spacing: 2px;
-    margin-top:0px;
-    margin-bottom: 2px;
-
-}
-.user-rating {
-    font-size: 40px;
-    color: gray; 
-    letter-spacing: 2px;
-    margin-top:0px;
-    margin-bottom: 2px;
-    cursor: pointer;
-}
-
-.star-rating .star {
-    transition: color 0.2s;
-}
-
-.star-rating .star:hover,
-.star-rating .star.active {
-    color: #f5c518; /* Highlighted stars */
-}
-
 .subhead{
     display:block;
     text-align: left;
@@ -75,16 +49,15 @@
 
 .author{
     color:rgb(142, 189, 157);
-    font-size: 2.5rem;
+    font-size: 2rem;
     margin-top: 2px;
-    margin-bottom: 1px;
+    margin-bottom: 20px;
     font-style:italic;
 }
 
 .book-info h2{
     margin-top: 0;
     margin-bottom: 5px;
-    font-size:1.5rem;
 }
 
 .write-review label {
@@ -116,4 +89,39 @@
 
 .review-content {
     flex: 1; 
+}
+
+.score-rating{
+    color:#1B4750;
+    font-size: 2.3rem;
+}
+
+#user-rating{
+    width: 40px; 
+    padding: 1px;
+    margin:5px;
+    font-size: 30px;
+    color:rgb(142, 189, 157);
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    outline: none;
+}
+
+label{
+    font-size:15px ;
+}
+
+.reviewbox{
+    margin-top: 10px;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+form:valid button {
+    background-color:#1B4750;
+    cursor: pointer;
 }
