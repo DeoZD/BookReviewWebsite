@@ -85,6 +85,7 @@
     height: 50px; 
     border-radius: 50%; 
     object-fit: cover;
+    margin:15px;
 }
 
 .review-content {
@@ -124,4 +125,8 @@ button:disabled {
 form:valid button {
     background-color:#1B4750;
     cursor: pointer;
+}
+
+.username{
+    font-weight: bold;
 }
