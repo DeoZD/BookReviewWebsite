@@ -30,21 +30,29 @@ let booksArray = [
 
 function displayBookList(){
     let bookDiv = document.getElementById("RecommendedBooks");
+    let id = 1;
 
     booksArray.forEach(book => {
         let newBook = document.createElement("div");
         newBook.className = "book";
+
+        let bookpage = document.createElement("a")
+        bookpage.href = "bookpage.html?id=" + id;
         
         let cover = document.createElement("img");
         cover.src = book.getCoverLink();
+        cover.alt = book.getTitle();
+
+        bookpage.appendChild(cover);
 
         let title = document.createElement("p");
         title.textContent = book.getTitle();
 
-        newBook.append(cover);
+        newBook.append(bookpage);
         newBook.append(title);
 
         bookDiv.appendChild(newBook);    
+        id++;
     });
    
 }
