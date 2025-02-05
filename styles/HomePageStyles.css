@@ -81,3 +81,19 @@
     text-align: center;
 }
 
+
+#RecommendedBooks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 15px;
+       
+}
+
+
+#RecommendedBooks img{
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 0.697 / 1;
+}
+
