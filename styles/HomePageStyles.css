@@ -30,7 +30,7 @@
     color: rgb(142, 189, 157);
     text-align: center;
     border: 2px solid black;
-    background-image: url(assets/HomePageBackground.png);
+    background-image: url(../assets/HomePageBackground.png);
     background-repeat: no-repeat;
     background-size: 1920px 473px;
 }
