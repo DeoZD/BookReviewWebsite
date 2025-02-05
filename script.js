@@ -71,6 +71,14 @@ function searchBooks() {
     });
 }
 
-document.getElementById("searchInput").addEventListener("keyup", searchBooks);
+let searchInputExists = document.getElementById("searchInput")
 
-document.getElementById("searchButton").addEventListener("click", searchBooks);
+if (searchInputExists) {
+    searchInputExists.addEventListener("keyup", searchBooks);
+}
+
+let searchButtonExists = document.getElementById("searchButton");
+
+if (searchButtonExists){
+    searchButtonExists.addEventListener("click", searchBooks);
+}
