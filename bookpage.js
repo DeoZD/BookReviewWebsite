@@ -1,8 +1,5 @@
 
-
-function displayBookInfo(){
-
-    const books = {
+const books = {
     1: {
          title: "Harry Potter and The Philosopher's Stone", 
          author: "J.K. Rowling", 
@@ -59,6 +56,53 @@ function displayBookInfo(){
         summary: "Relentless phone calls interrupt the peace of a warm August morning in Three Pines. Though the tiny Québec village is impossible to find on any map, someone has managed to track down Armand Gamache, head of homicide at the Sûreté, as he sits with his wife in their back garden. Reine-Marie watches with increasing unease as her husband refuses to pick up, though he clearly knows who is on the other end. When he finally answers, his rage shatters the calm of their quiet Sunday morning.That's only the first in a sequence of strange events that begin The Grey Wolf, the nineteenth novel in Louise Penny's #1 New York Times bestselling series. A missing coat, an intruder alarm, a note for Gamache reading 'This might interest you' a puzzling scrap of paper with a mysterious list—and then a murder. All propel Chief Inspector Gamache and his team toward a terrible realization. Something much more sinister than any one murder or any one case is fast approaching.Armand Gamache; Jean-Guy Beauvoir, his son-in-law and second in command; and Inspector Isabelle Lacoste can only trust each other, as old friends begin to act like enemies, and long-time enemies appear to be friends. Determined to track down the threat before it becomes a reality, their pursuit takes them across Québec and across borders. Their hunt grows increasingly desperate, even frantic, as the enormity of the creature they’re chasing becomes clear. If they fail, the devastating consequences would reach into the largest of cities and the smallest of villages.-Goodreads" },
 };
 
+
+
+function addComment(event) {
+    event.preventDefault(); 
+
+    let userRating = document.getElementById("user-rating").value;
+    let userReviewText = document.getElementById("user-review").value.trim();
+    let reviewSection = document.querySelector(".user-reviews"); 
+
+    // review div
+    let reviewDiv = document.createElement("div");
+    reviewDiv.classList.add("user-review");
+
+    //profile image
+    let profileImg = document.createElement("img");
+    profileImg.src = "assets/profile-pic-1.png";
+    profileImg.alt = "User Profile";
+    profileImg.classList.add("profile-pic");
+
+    // review container
+    let reviewContent = document.createElement("div");
+    reviewContent.classList.add("review-content");
+
+    // username span
+    let usernameSpan = document.createElement("span");
+    usernameSpan.classList.add("username");
+    usernameSpan.innerHTML = `Juan dela Cruz <i>@JdlCrz123</i>`;
+
+    // paragraph for review text
+    let reviewParagraph = document.createElement("p");
+    reviewParagraph.classList.add("paragraph");
+    reviewParagraph.innerHTML = `<b>${userRating}</b> - ${userReviewText}`;
+
+    //append
+    reviewContent.appendChild(usernameSpan);
+    reviewContent.appendChild(reviewParagraph);
+    reviewDiv.appendChild(profileImg);
+    reviewDiv.appendChild(reviewContent);
+    reviewSection.appendChild(reviewDiv); 
+
+    //reset
+    document.getElementById("user-review").value = "";
+    document.getElementById("user-rating").value = "";
+    document.getElementById("submit-btn").setAttribute("disabled", "true"); 
+}
+
+function displayBookInfo(){  
     const params = new URLSearchParams(window.location.search);
     const bookId = params.get("id");
 
@@ -73,3 +117,4 @@ function displayBookInfo(){
         document.querySelector("#summary").innerText = books[bookId].summary;
     }
 }
+
