@@ -52,5 +52,14 @@ function isSignUpSuccessful(){
     }
 }
 
-document.getElementById("loginBtn").addEventListener("click", isLoginSuccessful);
-document.getElementById("signupBtn").addEventListener("click", isSignUpSuccessful);
+loginBtnExists = document.getElementById("loginBtn");
+
+if (loginBtnExists){
+    loginBtnExists.addEventListener("click", isLoginSuccessful);
+}
+
+signUpBtnExists = document.getElementById("signupBtn");
+
+if (signUpBtnExists){
+    signUpBtnExists.addEventListener("click", isSignUpSuccessful);
+}
