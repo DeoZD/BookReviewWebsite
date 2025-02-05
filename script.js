@@ -56,3 +56,21 @@ function displayBookList(){
     });
    
 }
+
+function searchBooks() {
+    let searchInput = document.getElementById("searchInput").value.toLowerCase().trim();
+    let books = document.querySelectorAll(".book-card"); // Get all book cards
+
+    books.forEach(book => {
+        let title = book.querySelector(".title").textContent.toLowerCase(); // Get book title
+        if (title.includes(searchInput)) {
+            book.style.display = "block"; // Show matching books
+        } else {
+            book.style.display = "none"; // Hide non-matching books
+        }
+    });
+}
+
+document.getElementById("searchInput").addEventListener("keyup", searchBooks);
+
+document.getElementById("searchButton").addEventListener("click", searchBooks);
