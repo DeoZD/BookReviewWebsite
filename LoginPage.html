@@ -4,7 +4,7 @@
         <title>Log-in to Betterbookd</title>
         <link rel="stylesheet" href="styles/global.css">
         <link rel="stylesheet" href="styles/LoginSignupStyles.css">
-        <script src="script.js"></script>
+        <script src="LoginCredentials.js" defer></script>
     </head>
     <body>
         <div class="navbar-container">
@@ -15,7 +15,7 @@
                 <a href="HomePage.html">Home</a>
                 <a href="explore.html">Explore</a>
                 <a href="profile.html">Profile</a> 
-                <button><a href="#">Sign up</a></button>
+                <button><a href="SignUpPage.html">Sign up</a></button>
               </nav> 
             </header>
         </div>
@@ -26,13 +26,13 @@
                 <br><br>
                 <label>Email: </label>
                 <br>
-                <input type=“text”/>
+                <input type="email" id="email"/>
                 <br><br>
                 <label>Password: </label>
                 <br>
-                <input type=“password” />
+                <input type="password" id="password"/>
                 <br><br>
-                <button id="login">Enter</button>
+                <button type="button" id="loginBtn">Enter</button>
             </form>
         </div>
 
