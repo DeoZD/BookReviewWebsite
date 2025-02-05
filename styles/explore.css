@@ -21,6 +21,15 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
+
+    min-height: 775px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .book-card {
+    display: block;
+    text-align: center;
   }
   
   .book-card .cover {
@@ -34,6 +43,14 @@
     font-size: 1.25rem;
     font-weight: bold;
     text-align: center;
+  }
+
+  .no-results {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--color-red);
+    width: 100%;
+    grid-column: span 4;
   }
   
   @media (max-width: 768px) {
