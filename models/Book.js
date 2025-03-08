@@ -1,12 +1,8 @@
-//define bookpage database
-//data> description > value:
-//data > title, authors[author:[Object]]
-//data >
-
 const mongoose = require('mongoose');
 
 
 const bookSchema = new mongoose.Schema({
+    olid: String,
     title: String,
     authors: String,
     summary: String,
@@ -17,5 +13,4 @@ const bookSchema = new mongoose.Schema({
 })
 
 const Book = mongoose.model('Book', bookSchema);
-
 module.exports = Book;
