@@ -1,0 +1,147 @@
+:root {
+    --color-barley: #fff5d0;
+    --color-neptune: #8ebd9d;
+    --color-naples: #fad564;
+    --color-olive: #b4bd62;
+    --color-rhino: #1b475d;
+    --color-red: #8b0000;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+  
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    font-family: "EB Garamond", serif;
+  }
+  
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  input {
+    font-family: "EB Garamond", serif;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid var(--color-rhino);
+    border-radius: 0.5rem;
+  }
+  
+  button {
+    font-family: "EB Garamond", serif;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: var(--color-rhino);
+    color: white;
+    cursor: pointer;
+  }
+  
+  select {
+    font-family: "EB Garamond", serif;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid var(--color-rhino);
+    border-radius: 0.5rem;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  
+  .select-wrapper {
+    position: relative;
+  }
+  
+  .select-wrapper::after {
+    content: "▼";
+    font-size: 0.5rem;
+    top: 50%;
+    right: 0.5rem;
+  
+    transform: translateY(-50%);
+    position: absolute;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  .navbar-container {
+    background-color: var(--color-barley);
+
+  }
+  
+  .navbar {
+    width: 100%;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .navbar .logo {
+    font-size: 1.5rem;
+    
+  }
+  
+  .navbar img {
+    width:30px;
+    margin:3px;
+  }
+
+  .navbar .logo span {
+    font-weight: bold;
+  }
+  
+  .navbar a {
+    font-size: 1.25rem;
+  }
+  
+  .navbar nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  footer {
+    background-color: var(--color-barley);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  
+  footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  footer nav {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 1.25rem;
+  }
+  
+  footer .copyright {
+    margin: 0;
+  }

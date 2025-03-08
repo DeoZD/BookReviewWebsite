@@ -1,0 +1,17 @@
+.AccountSite {
+    border: 2px solid black;
+    padding: 100px;
+    justify-content: center;
+    height: 1000px;
+}
+
+.AccountSite form {
+    border: 2px solid black;
+    padding: 100px;
+    justify-content: center;
+    align-items: center;
+}
+
+.AccountSite label {
+    font-size: 40px;
+}
