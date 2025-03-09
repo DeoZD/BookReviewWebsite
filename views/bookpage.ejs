@@ -2,8 +2,8 @@
 <html>
     <head>
         <title>Betterbookd</title>
-        <link rel="stylesheet" href="/global.css">
-        <link rel="stylesheet" href="/bookpage.css" />
+        <link rel="stylesheet" href="/styles/global.css">
+        <link rel="stylesheet" href="/styles/bookpage.css" />
         <link rel="icon" type="image/x-icon" href="assets/betterbookd-logo.png">
         <style>
             @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
@@ -21,6 +21,7 @@
                     <br>
                     <span class="subhead">Publisher: <%= book.publisher %> <span id="publisher"></span></span>
                     <span class="subhead">Date Published: <%= book.publishDate %> <span id="publish-date"></span></span>
+                    <span class="subhead">OLID: <%= book.olid %></span>
                 </td>
                 <td>
                     <div id="page-content">
@@ -39,8 +40,11 @@
                             </div>
                         </div>
                         
+                        <input type="hidden" id="olid" value="<%= book.olid %>">
+                        <input type="hidden" id="userId" value="67cd078b63f43917a357fe43"> 
+                        
                         <div class="reviews-panel">
-                            <form class="write-review" onsubmit="addComment(event)">
+                            <form class="write-review" id="review-form">
                                 <h2 class="write-review table">Write a Review</h2>                               
                                 <label for="user-rating" class = "subhead">Choose your rating (1-5)</label>
                                     <select id="user-rating" name="user-rating" required>
@@ -55,9 +59,9 @@
                                 <textarea class="reviewbox" id="user-review" name="user-review" placeholder="What did you think of this book?"></textarea>
                                 <button type="submit" class="submit-btn" id="submit-btn">Submit</button>
                             </form>
-                            <div class="user-reviews">
-                                <h2>User Reviews</h2>        
-
+                            <h2>User Reviews</h2>      
+                            <div class="user-reviews" id="reviews">  
+                                
                             </div>
                         </div>
                     </div>
@@ -66,5 +70,6 @@
         </table>
 
     <%-include('partials/footer')%>
+    <script src="/scripts/review.js" defer></script>
     </body>
 </html>
