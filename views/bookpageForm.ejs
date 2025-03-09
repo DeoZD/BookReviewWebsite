@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="/styles/global.css">
+        <link rel="stylesheet" href="/styles/bookpageform.css">
+    </head>
+    <body>
+        <%-include('partials/navbar')%>
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Book Details Form</title>
+        
+            <div class = "form-container">
+                <h1>Book Details Form</h1>
+                <form action="/update-book/<%= book.olid %>" method="POST" enctype="multipart/form-data">
+                    <label for="title">Book Title:</label>
+                    <input type="text" id="title" name="title" value="<%= book.title %>"" required>
+            
+                    <label for="author">Author:</label>
+                    <input type="text" id="author" name="author" value="<%= book.authors %>" required>
+            
+                    <label for="summary">Summary:</label>
+                    <textarea id="summary" name="summary" rows="5" required><%= book.description %></textarea>
+            
+                    <label for="publish_date">Publish Date:</label>
+                    <input type="date" id="publish_date" value="<%= book.publishDate %>" name="publish_date" required>
+            
+                    <label for="publisher">Publisher:</label>
+                    <input type="text" id="publisher" name="publisher" value="<%= book.publisher %>" required>
+            
+                    <label for="cover_photo">Cover Photo:</label>
+                    <input type="file" id="cover_photo" name="cover_photo" accept="image/*" required>
+            
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+            
+        
+        </body>
+        </html>
+        
+    </body>
+</html>

@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Profile image
             let profileImg = document.createElement("img");
-            // profileImg.src = "/assets/profile-pic-1.png";  
+            profileImg.src = "/assets/profile-pic-1.png";  
             profileImg.alt = "User Profile";
             profileImg.classList.add("profile-pic");
 
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Username span
             let usernameSpan = document.createElement("span");
             usernameSpan.classList.add("username");
-            usernameSpan.innerHTML = review.userID && review.userID.username ? review.userID.username : "Unknown User";
+            usernameSpan.innerHTML = review.username + " " + review.userID || "Unknown User";
 
             // Review text
             let reviewParagraph = document.createElement("p");
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Append elements
             reviewContent.appendChild(usernameSpan);
             reviewContent.appendChild(reviewParagraph);
-           // reviewDiv.appendChild(profileImg);
+            reviewDiv.appendChild(profileImg);
             reviewDiv.appendChild(reviewContent);
             reviewList.appendChild(reviewDiv);  // Fixed appending to correct section
         });
@@ -60,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.addEventListener("submit", async (e) => {
         e.preventDefault(); 
+        console.log("form-submitted")
         const userId = document.getElementById("userId").value;
         const userScore = document.getElementById("user-rating").value;
         const content = document.getElementById("user-review").value;

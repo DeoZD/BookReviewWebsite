@@ -6,8 +6,8 @@ exports.getReviews = async (req, res) => {
     try {
         const olid = req.params.olid;
         const reviews = await Review.find({ olid })
-            .populate("userID", "username") 
-            .sort({ createdAt: -1 });
+           // .populate("userID", "username")
+        //    .sort({ createdAt: -1 });
 
         console.log("Fetched reviews:", reviews);
         res.json(reviews);
@@ -26,7 +26,6 @@ exports.postReview = async (req, res) => {
         if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
-
 
         const newComment = new Review({ olid, userID, content, userScore });
         await newComment.save();

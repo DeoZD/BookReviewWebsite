@@ -39,9 +39,14 @@
                                 <span id="summary"><%= book.summary %></span>
                             </div>
                         </div>
+                        <br>
+                        <a href="/edit-book/<%= book.olid%>">
+                            <button >Edit Book Information</button>
+                        </a>
                         
+
                         <input type="hidden" id="olid" value="<%= book.olid %>">
-                        <input type="hidden" id="userId" value="67cd078b63f43917a357fe43"> 
+                        <input type="hidden" id="userId" value="@admin"> 
                         
                         <div class="reviews-panel">
                             <form class="write-review" id="review-form">
@@ -70,6 +75,6 @@
         </table>
 
     <%-include('partials/footer')%>
-    <script src="/scripts/review.js" defer></script>
+    <script src="/js/review.js" defer></script>
     </body>
 </html>
