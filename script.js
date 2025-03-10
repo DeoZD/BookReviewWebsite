@@ -73,7 +73,7 @@ function searchBooks() {
             book.style.display = "none";
         }
     });
-}
+
 
     let noResultsMessage = document.getElementById("noResultsMessage");
     if (noResultsMessage) {
