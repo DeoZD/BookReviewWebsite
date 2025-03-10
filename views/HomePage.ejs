@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Betterbookd</title>
+        <link rel="stylesheet" href="../public/styles/HomePageStyles.css">
+        <link rel="icon" type="image/x-icon" href="../public/assets/betterbookd-logo.png">
+        <link rel="stylesheet" href="../public/styles/global.css">
+    </head>
+    <body>
+        <%-include('partials/navbar')%>
+
+        <div class="HomePageContent">
+            <p>Welcome To Betterbookd</p>
+            <p>Search, Review, and Share</p>
+            <p>All your favourite books.</p>
+        </div>
+
+        <div id="RecommendMessage">
+          <p>Check out some recommended books!</p>
+        </div>
+
+        <div id="RecommendedBooks">
+          <% recommendedBooks.forEach(book => { %>
+            <div class="book-card">
+              <a href="/book?olid=<%= book.olid %>">  
+                <img src="https://covers.openlibrary.org/b/id/<%= book.coverID %>-M.jpg" alt="<%= book.title %> Cover">
+                <h3><%= book.title %></h3>
+                </a>
+            </div>
+          <% }); %>
+        </div>
+        
+        <%-include('partials/footer')%>
+
+        <script src="../routes/homepageController.js"></script>
+    </body>
+</html>
