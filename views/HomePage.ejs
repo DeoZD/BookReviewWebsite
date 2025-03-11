@@ -22,7 +22,7 @@
         <div id="RecommendedBooks">
           <% recommendedBooks.forEach(book => { %>
             <div class="book-card">
-              <a href="/book?olid=<%= book.olid %>">  
+              <a href="/bookpage?id=<%= book._id %>">  
                 <img src="https://covers.openlibrary.org/b/id/<%= book.coverID %>-M.jpg" alt="<%= book.title %> Cover">
                 <h3><%= book.title %></h3>
                 </a>
