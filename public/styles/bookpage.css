@@ -76,14 +76,21 @@
 }
 
 .user-review {
-    display: flex; 
-    align-items: center; 
+    border: 1px solid #ddd; 
+    border-radius: 8px;
+    padding: 12px; 
+    margin-bottom: 12px; 
+    background-color: #f9f9f9; 
+    display: flex;
+    align-items: center;
+    gap: 12px; 
 }
 
 .profile-pic {
     width: 50px;
     height: 50px; 
-    border-radius: 50%; 
+    border-radius: 50%;
+    border: 1px solid #ddd; 
     object-fit: cover;
     margin:15px;
 }

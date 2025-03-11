@@ -33,8 +33,10 @@ try{
             score: 3,
             publisher: bookData.publishers.join(", ") || "Unknown Publisher",
             publishDate: bookData.first_publish_year || bookData.publish_date || "Unknown Publish Date",
-            coverID: bookData.covers[0]
+            coverPath: "https://covers.openlibrary.org/b/id/"+ bookData.covers[0] + ".jpg"
         });
+
+        console.log(book.coverPath);
 
         await book.save();
     }
@@ -46,3 +48,5 @@ try{
         res.status(500).send("Error loading book info");
     }
 };
+
+exports.post

@@ -5,7 +5,8 @@ const userSchema = new mongoose.Schema({
     userID: { type: mongoose.Schema.Types.ObjectId, auto: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    isAdmin: { type: Boolean, default: false } 
+    isAdmin: { type: Boolean, default: false },
+    profilePic: {type: String, default: "/assets/user.png"}
 });
 
 const User = mongoose.model("User", userSchema);

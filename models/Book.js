@@ -9,7 +9,7 @@ const bookSchema = new mongoose.Schema({
     score: Number,
     publisher: String,
     publishDate: String,
-    coverID: Number
+    coverPath: String
 })
 
 const Book = mongoose.model('Book', bookSchema);

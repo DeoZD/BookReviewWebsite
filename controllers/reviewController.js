@@ -4,6 +4,7 @@ const User = require("../models/User");
 
 exports.getReviews = async (req, res) => {
     try {
+        console.log("getting reviews...");
         const olid = req.params.olid;
         const reviews = await Review.find({ olid })
            // .populate("userID", "username")
@@ -19,20 +20,24 @@ exports.getReviews = async (req, res) => {
 
 
 exports.postReview = async (req, res) => {
+    console.log("POST request received:", req.body);
     try {
-        const { olid, userID, content, userScore } = req.body; 
-
-        const user = await User.findById(userID); 
-        if (!user) {
-            return res.status(404).json({ message: "User not found" });
+        const { olid, userID, username, content, userScore } = req.body;
+        console.log(username);
+        if (!userID) {
+            return res.status(400).json({ message: "Error: userID is required." });
         }
 
-        const newComment = new Review({ olid, userID, content, userScore });
-        await newComment.save();
+        const newReview = new Review({ olid, userID,  username, content, userScore});
+        console.log(newReview)
+        await newReview.save();
 
-        res.status(201).json(newComment);
+        const updatedComments = await Review.find({ olid });
+        res.status(201).json(updatedComments);
     } catch (error) {
         console.error("Error posting review:", error);
         res.status(500).json({ message: "Error posting review", error });
     }
 };
+
+

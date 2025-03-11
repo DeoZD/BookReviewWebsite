@@ -16,7 +16,7 @@
             <tr>
                 <td class="photo-div">
                     <div class="photo">
-                        <img src='https://covers.openlibrary.org/b/id/<%=book.coverID%>.jpg' alt="book-cover">
+                        <img src='<%=book.coverPath%>' alt="book-cover" id="book-cover">
                     </div>
                     <br>
                     <span class="subhead">Publisher: <%= book.publisher %> <span id="publisher"></span></span>
@@ -44,29 +44,31 @@
                             <button >Edit Book Information</button>
                         </a>
                         
-
-                        <input type="hidden" id="olid" value="<%= book.olid %>">
-                        <input type="hidden" id="userId" value="@admin"> 
                         
                         <div class="reviews-panel">
-                            <form class="write-review" id="review-form">
-                                <h2 class="write-review table">Write a Review</h2>                               
+
+                            <h2 class="write-review table">Write a Review</h2> 
+                            <form id="review-form" action="/reviews" method="POST" class="write-review">
+                                <input type="hidden" id="olid" value="<%= book.olid %>">
+                                
+                                <input type="hidden" id="username" value="Admin123"> 
                                 <label for="user-rating" class = "subhead">Choose your rating (1-5)</label>
-                                    <select id="user-rating" name="user-rating" required>
-                                        <option value="" selected>-- </option>
-                                        <option value="1">1 </option>
-                                        <option value="2">2</option>
-                                        <option value="3">3</option>
-                                        <option value="4">4</option>
-                                        <option value="5">5</option>
-                                    </select>/5    
-                                                           
-                                <textarea class="reviewbox" id="user-review" name="user-review" placeholder="What did you think of this book?"></textarea>
-                                <button type="submit" class="submit-btn" id="submit-btn">Submit</button>
+                                <select id="user-rating" name="user-rating" required>
+                                    <option value="" selected>--</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select> /5    
+                            
+                                <textarea id="user-review" name="user-review" class="reviewbox" placeholder="What did you think of this book?" required></textarea>
+                            
+                                <button type="submit">Submit</button>
                             </form>
+                            
                             <h2>User Reviews</h2>      
                             <div class="user-reviews" id="reviews">  
-                                
                             </div>
                         </div>
                     </div>
