@@ -32,7 +32,7 @@ function searchBooks() {
     }
 }
 
-document.getElementById("searchInput").addEventListener("keyup", searchBooks);
+// document.getElementById("searchInput").addEventListener("keyup", searchBooks);
 // NEW STUFF STARTS HERE
 
 const Book = require('../models/Book');
@@ -41,6 +41,7 @@ exports.getRandomBooks = async (req, res) => {
     try {
         const recommendedBooks = await Book.aggregate([{ $sample: { size: 5 } }]); 
         res.render('HomePage', { recommendedBooks }); 
+        console.log(recommendedBooks)
     } 
     catch (error) {
         console.error("Error fetching random books:", error);

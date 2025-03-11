@@ -11,14 +11,15 @@ app.set('view engine', 'ejs');
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+const homeRoutes = require('./routes/homepageRoute')
+app.use('/', homeRoutes)
+
 const bookRoutes = require('./routes/bookpageRoute')
-app.use('/', bookRoutes)
+app.use('/bookpage', bookRoutes)
 
 const reviewRoutes = require("./routes/reviewRoute");
 app.use("/reviews", reviewRoutes)
 
-
-
 const server =  app.listen(port,() => {
-console.log(`listening to port ${port}`);
+    console.log(`listening to port ${port}`);
 });
