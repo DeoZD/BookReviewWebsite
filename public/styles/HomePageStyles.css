@@ -32,7 +32,7 @@
     border: 2px solid black;
     background-image: url(../assets/HomePageBackground.png);
     background-repeat: no-repeat;
-    background-size: 1920px 473px;
+    background-size: cover;
 }
 
 .subhead{
