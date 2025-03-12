@@ -1,8 +1,8 @@
 const express = require("express");
-const profileController = require("../controllers/profileController");
 const router = express.Router();
+const profileController = require("../controllers/profileController");
 
 router.get("/:id", profileController.showProfilePage);
-router.post("/:id/edit", profileController.updateProfile); 
+router.post("/:id/edit", profileController.editProfile);
 
 module.exports = router;

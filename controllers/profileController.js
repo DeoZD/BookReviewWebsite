@@ -43,15 +43,14 @@ exports.showProfilePage = async (req, res) => {
 
 exports.editProfile = async (req, res) => {
     try {
-        const userId = req.user.id;
-        const profile = await Profile.findOne({ user: userId });
+        const userId = req.params.id;
+        const { bio } = req.body;
 
-        if (!profile) {
-            return res.status(403).send("Unauthorized: Cannot edit this profile.");
-        }
-
-        profile.bio = req.body.bio || profile.bio;
-        await profile.save();
+        const profile = await Profile.findOneAndUpdate(
+            { user: userId },
+            { bio },
+            { new: true, upsert: true }
+        );
 
         res.redirect(`/profile/${userId}`);
     } catch (error) {
@@ -59,4 +58,5 @@ exports.editProfile = async (req, res) => {
         res.status(500).send("Error updating profile.");
     }
 };
+
 
