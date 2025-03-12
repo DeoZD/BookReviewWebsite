@@ -37,7 +37,7 @@ function displayBooks(books) {
     link.href = `/bookpage?id=${book._id}`;
 
     const cover = document.createElement("img");
-    cover.src = `https://covers.openlibrary.org/b/id/${book.coverPath}-M.jpg`;
+    cover.src = `https://covers.openlibrary.org/b/id/${book.coverPath}`;
     cover.alt = `${book.title} Cover`;
 
     const title = document.createElement("h3");

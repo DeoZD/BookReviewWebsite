@@ -3,7 +3,6 @@ const mongoose = require('mongoose');
 
 const bookSchema = new mongoose.Schema({
     olid: String,
-    coverID: String,
     title: String,
     authors: String,
     summary: String,

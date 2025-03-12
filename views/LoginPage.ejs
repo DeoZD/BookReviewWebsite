@@ -5,7 +5,6 @@
         <link rel="stylesheet" href="/styles/global.css">
         <link rel="stylesheet" href="/styles/LoginSignupStyles.css">
         <link rel="icon" type="image/x-icon" href="assets/betterbookd-logo.png">
-        <script src="LoginCredentials.js" defer></script>
     </head>
     <body>
         <div class="navbar-container">
@@ -16,13 +15,13 @@
                 <a href="/">Home</a>
                 <a href="/explorepage">Explore</a>
                 <a href="/profilepage">Profile</a> 
-                <button><a href="/signup">Sign up</a></button>
+                <button><a href="/signuppage">Sign up</a></button>
               </nav> 
             </header>
         </div>
 
         <div class="AccountSite">
-            <form>
+            <form action="/login" method="POST">
                 <label><strong>Log in to your account:</strong></label>
                 <br><br>
                 <label>Email: </label>
@@ -38,5 +37,7 @@
         </div>
 
         <%-include('partials/footer')%>
+        <script src="/js/LoginCredentials.js" defer></script>
+
     </body>
 </html>

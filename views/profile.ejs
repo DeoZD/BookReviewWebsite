@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Betterbookd Profile</title>
+    <link rel="stylesheet" href="/styles/global.css">
+    <link rel="stylesheet" href="/styles/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+      rel="stylesheet"
+    />
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div class="profile-layout">
+        <div class="profile-container">
+            <div class="profile-main">
+                <img src="<%= user.profilePic %>" alt="Profile Photo" class="profile-photo">
+                <div class="profile-info">
+                    <div class="profile-name"><%= user.username %></div>
+                    <div class="bio"><%= profile.bio %></div>
+
+                    <% if (profile.user && user._id.toString() === profile.user.toString()) { %>
+                        <button id="edit-profile-btn">Edit Profile</button>
+                    
+                        <form id="edit-profile-form" action="/profile/<%= user._id %>/edit" method="POST" style="display: none;">
+                            <textarea name="bio"><%= profile.bio %></textarea>
+                            <button type="submit">Save</button>
+                        </form>
+                    <% } %>
+
+                    <div class="profile-stats">
+                        <span><b>Books Read:</b> <%= profile.booksRead.length %></span>
+                        <span><b>Books Reviewed:</b> <%= reviewCount %></span>
+                        <span><b>Pending Reads:</b> <%= profile.planToRead.length %></span>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="profile-content">
+                <div class="section-title"><b>Books Read</b></div>
+                <ul class="books">
+                    <% profile.booksRead.forEach(book => { %>
+                        <li class="book-item">
+                            <img src="<%= book.coverPath %>" alt="<%= book.title %>" class="book-cover">
+                            <span class="book-title"><%= book.title %></span>
+                        </li>
+                    <% }) %>
+                </ul>
+                
+                <div class="section-title"><b>Reviews</b></div>
+                <ul class="reviews">
+                    <% reviews.forEach((review, index) => { %>
+                        <li class="review-item" onclick="toggleReview('review<%= index %>')">
+                            "<%= review.olid.title %>" - <%= review.userScore %>/5
+                            <div id="review<%= index %>" class="review-content"><%= review.content %></div>
+                        </li>
+                    <% }) %>
+                </ul>
+            </div>
+        </div>
+
+        <div class="plan-to-read">
+            <div class="section-title"><b>Plan to Read:</b></div>
+            <div class="pending-books">
+                <% profile.planToRead.forEach(book => { %>
+                    <div class="book-card">
+                        <img src="<%= book.coverPath %>" alt="<%= book.title %>" class="book-cover">
+                        <div class="book-title"><%= book.title %></div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        function toggleReview(reviewId) {
+            var review = document.getElementById(reviewId);
+            review.style.display = review.style.display === "block" ? "none" : "block";
+        }
+        document.getElementById("edit-profile-btn").addEventListener("click", () => {
+            document.getElementById("edit-profile-form").style.display = "block";
+        });
+    </script>
+</body>
+</html>
