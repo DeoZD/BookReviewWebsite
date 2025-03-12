@@ -17,7 +17,7 @@ exports.bookFormController = async (req, res) => {
 
     await Book.create({
       olid: data.olid,
-      coverID: data.coverID,
+      coverPath: data.coverPath,
       title: data.title,
       authors: data.authors,
       summary: data.summary,
