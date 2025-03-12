@@ -37,7 +37,7 @@ function displayBooks(books) {
     details.classList.add("details");
 
     const cover = document.createElement("img");
-    cover.src = `https://covers.openlibrary.org/b/id/${book.coverPath}-M.jpg`;
+    cover.src = `${book.coverPath}-M.jpg`;
     cover.alt = `${book.title} Cover`;
     cover.classList.add("cover");
 
