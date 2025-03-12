@@ -59,6 +59,34 @@ body {
     margin: 10px 0;
 }
 
+#edit-profile-form textarea {
+    width: 100%; /* Full width inside the form */
+    height: 80px; /* Fixed height */
+    resize: none; /* Disable resizing */
+    font-family: 'EB Garamond', sans-serif;
+    font-size: 16px;
+    padding: 8px;
+    border: 2px solid #B4BD62;
+    border-radius: 5px;
+    background-color: #FFF5D0;
+    color: #1B4750;
+}
+
+#edit-profile-form button {
+    margin-top: 10px;
+    background-color: #B4BD62;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#edit-profile-form button:hover {
+    background-color: #9BA74E;
+}
+
 #edit-profile-btn {
     background-color: #8EBD90;
     color: white;
