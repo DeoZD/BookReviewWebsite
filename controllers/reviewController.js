@@ -1,13 +1,33 @@
 const Review = require("../models/Review");
 const User = require("../models/User"); 
+const Book = require("../models/Book"); 
 
 
 exports.getReviews = async (req, res) => {
     try {
-        console.log("getting reviews...");
+        //console.log("getting reviews...");
         const olid = req.params.olid;
         const reviews = await Review.find({ olid }).sort({ createdAt: -1 });
-        console.log("Fetched reviews:", reviews);
+        //console.log("Fetched reviews:", reviews);
+        const book = await Book.findOne({ olid });
+
+        if (!book) {
+            return res.status(404).json({ message: "Book not found." });
+        }
+
+       //average
+        if (reviews.length > 0) {
+            const totalScore = reviews.reduce((sum, review) => sum + (parseFloat(review.userScore) || 0), 0);
+            const newAvg = totalScore / reviews.length;
+
+            book.score = isNaN(newAvg) ? 0 : newAvg; 
+            await book.save();
+        } else {
+            book.score = 0; 
+            await book.save();
+        }
+        console.log("book score updated: " + book.score);
+
         res.json(reviews);
     } catch (error) {
         console.error("Error fetching reviews:", error);
@@ -37,8 +57,9 @@ exports.postReview = async (req, res) => {
             userScore
         });
         await newReview.save();
-
+        
         const updatedComments = await Review.find({ olid });
+
         res.status(201).json(updatedComments);
     } catch (error) {
         console.error("Error posting review:", error);

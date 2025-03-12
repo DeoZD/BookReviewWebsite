@@ -30,7 +30,7 @@ try{
             olid: olid,
             title: bookData.title || "Unknown Title",
             authors: authorString,
-            summary: bookData.description?.value || "No desription yet." ,
+            summary: bookData.description.value || "No desription yet." ,
             score: 3,
             publisher: bookData.publishers.join(", ") || "Unknown Publisher",
             publishDate: bookData.first_publish_year || bookData.publish_date || "Unknown Publish Date",

@@ -3,7 +3,7 @@ const router = express.Router();
 const bookpageController = require('../controllers/bookpageController');
 const Book = require("../models/Book");
 
-router.get('', bookpageController.getBookInfo);
+router.get("", bookpageController.getBookInfo);
 
 router.get("/edit-book/:olid", async (req, res) => {
     console.log("getting book...");
