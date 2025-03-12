@@ -48,7 +48,7 @@
         <div class="book-card">
           <a href="/bookpage?id=<%= book._id %>">
             <img
-              src="https://covers.openlibrary.org/b/id/<%= book.coverPath %>-M.jpg"
+              src="<%=book.coverPath%>-M.jpg"
               alt="<%= book.title %> Cover"
             />
             <h3><%= book.title %></h3>
