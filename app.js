@@ -1,8 +1,12 @@
 const port = 3000;
 const express = require('express');
 const app = express();
-const connectDB = require('./config/database'); 
+const connectDB = require('./config/database');
+
 require("./models/User");
+require("./models/Profile");
+require("./models/Book");
+
 require('dotenv').config();
 connectDB();
 
@@ -31,6 +35,9 @@ app.use("/login", loginRoutes);
 
 const signupRoutes = require("./routes/signuppageRoute");
 app.use("/signup", signupRoutes);
+
+const profileRoutes = require("./routes/profileRoute");
+app.use("/profile", profileRoutes);
 
 const server =  app.listen(port,() => {
     console.log(`listening to port ${port}`);
