@@ -15,18 +15,18 @@ exports.getReviews = async (req, res) => {
             return res.status(404).json({ message: "Book not found." });
         }
 
-       //average
+       //get average
         if (reviews.length > 0) {
             const totalScore = reviews.reduce((sum, review) => sum + (parseFloat(review.userScore) || 0), 0);
             const newAvg = totalScore / reviews.length;
 
-            book.score = isNaN(newAvg) ? 0 : newAvg; 
+            book.score = isNaN(newAvg) ? 0 : newAvg.toFixed(2); 
             await book.save();
         } else {
             book.score = 0; 
             await book.save();
         }
-        console.log("book score updated: " + book.score);
+       console.log("book score updated: " + book.score);
 
         res.json(reviews);
     } catch (error) {

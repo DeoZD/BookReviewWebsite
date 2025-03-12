@@ -1,41 +1,38 @@
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector("form");
-    const coverPhotoInput = document.getElementById("cover_photo");
-    const titleInput = document.getElementById("title");
-    const authorInput = document.getElementById("author");
-    const summaryInput = document.getElementById("summary");
-    const publishDateInput = document.getElementById("publish_date");
-    const publisherInput = document.getElementById("publisher");
     
-    coverPhotoInput.addEventListener("change", (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                let existingPreview = document.getElementById("cover-preview");
-                if (!existingPreview) {
-                    existingPreview = document.createElement("img");
-                    existingPreview.id = "cover-preview";
-                    existingPreview.style.maxWidth = "200px";
-                    existingPreview.style.marginTop = "10px";
-                    coverPhotoInput.insertAdjacentElement("afterend", existingPreview);
-                }
-                existingPreview.src = e.target.result;
+    form.addEventListener("submit", async (event) => {
+        
+        event.preventDefault(); 
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault(); 
+
+            const olid = document.getElementById("olid").value;
+            console.log(olid + ": new info submitted")
+            const updatedBook = {
+                title: document.getElementById("title").value,
+                author: document.getElementById("author").value,
+                summary: document.getElementById("summary").value,
+                publish_date: document.getElementById("publish_date").value,
+                publisher: document.getElementById("publisher").value,
+                cover_photo: document.getElementById("cover_photo").value
+                
             };
-            reader.readAsDataURL(file);
-        }
-    });
 
-    form.addEventListener("submit", (event) => {
-        if (!titleInput.value.trim() || !authorInput.value.trim() || !summaryInput.value.trim() || !publishDateInput.value || !publisherInput.value.trim()) {
-            alert("Please fill in all required fields before submitting.");
-            event.preventDefault();
-            return;
-        }
-
-        const confirmSubmission = confirm("Update this book's information?");
-        if (!confirmSubmission) {
+        
+            const confirmSubmission = confirm("Update this book's information?");
+            if (!confirmSubmission) {
             event.preventDefault();
         }
+
+        const response = await fetch(`/update-book/${olid}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updatedBook)
+        });
+
+        });
     });
+
 });

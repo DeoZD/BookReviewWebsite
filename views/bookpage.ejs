@@ -19,16 +19,17 @@
                         <img src='<%=book.coverPath%>' alt="book-cover" id="book-cover">
                     </div>
                     <br>
-                    <span class="subhead">Publisher: <%= book.publisher %> <span id="publisher"></span></span>
-                    <span class="subhead">Date Published: <%= book.publishDate %> <span id="publish-date"></span></span>
-                    <span class="subhead">OLID: <%= book.olid %></span>
+                    <span class="subhead">Publisher: <span id="publisher" contenteditable="true"><%= book.publisher %></span></span>
+                    <span  class="subhead">Date Published: <span id="publish_date" contenteditable="true"><%= book.publishDate %></span></span>
+                    <span class="subhead">OLID: <span contenteditable="true" id="olid"><%= book.olid %></span></span>
+                </span>
                 </td>
                 <td>
                     <div id="page-content">
                         <div class="info-panel">
                             <div class="book-info">
-                                <h2 class="title"><%= book.title %></h2>
-                                <h3 class="author"><%= book.authors %></h3>
+                                <h2 id="title" class="title" contenteditable="true"><%= book.title %></h2>
+                                <h3 id="author" class="author" contenteditable="true"><%= book.authors %></h3>
                                 <h2>Reader Score:</h2>
                                 <div class="stat-box">
                                     <div class="score-rating">
@@ -36,14 +37,13 @@
                                     </div>
                                 </div>
                                 <h2>Summary</h2>
-                                <span id="summary"><%= book.summary %></span>
+                                <span id="summary" contenteditable="true"><%= book.summary %></span>
                             </div>
                         </div>
                         <br>
-                        <a href="/edit-book/<%= book.olid%>">
-                            <button >Edit Book Information</button>
-                        </a>
-                        
+                            <button  id="saveButton">Save Edit</button>
+                            <button id="delete-book">Delete Book</button>
+
                         
                         <div class="reviews-panel">
 
@@ -77,6 +77,6 @@
         </table>
 
     <%-include('partials/footer')%>
-    <script src="/js/review.js" defer></script>
+    <script src="/js/bookpage.js" defer></script>
     </body>
 </html>

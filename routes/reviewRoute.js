@@ -4,7 +4,7 @@ const reviewController = require("../controllers/reviewController");
 
 router.get("/:olid", reviewController.getReviews);
 
-router.post("/",  reviewController.postReview);
+router.post("/:olid",  reviewController.postReview);
 
 router.delete("/:id", reviewController.deleteReview);
 
