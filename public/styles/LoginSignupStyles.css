@@ -15,3 +15,14 @@
 .AccountSite label {
     font-size: 40px;
 }
+
+.AccountSite input {
+    font-size: 40px;
+    width: 800px;
+}
+
+.AccountSite button {
+    width: 200px;
+    height: 80px;
+    font-size: 40px;
+}
