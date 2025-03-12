@@ -6,4 +6,7 @@ router.get("/:olid", reviewController.getReviews);
 
 router.post("/",  reviewController.postReview);
 
+router.delete("/:id", reviewController.deleteReview);
+
+
 module.exports = router;

@@ -6,8 +6,7 @@ exports.getReviews = async (req, res) => {
     try {
         console.log("getting reviews...");
         const olid = req.params.olid;
-        const reviews = await Review.find({ olid })
-
+        const reviews = await Review.find({ olid }).sort({ createdAt: -1 });
         console.log("Fetched reviews:", reviews);
         res.json(reviews);
     } catch (error) {
@@ -20,10 +19,13 @@ exports.getReviews = async (req, res) => {
 exports.postReview = async (req, res) => {
     console.log("POST request received:", req.body);
     try {
-        const { olid, userID, username, content, userScore } = req.body;
-        console.log(username);
-        if (!userID) {
-            return res.status(400).json({ message: "Error: userID is required." });
+        const { olid, userID, content, userScore } = req.body;
+
+        const user = await User.findOne({ userID });
+
+        
+        if (!user) {
+            return res.status(400).json({ message: "user not found." });
         }
 
         const newReview = new Review({
@@ -44,4 +46,16 @@ exports.postReview = async (req, res) => {
     }
 };
 
-
+exports.deleteReview = async (req, res) => {
+    try {
+        //console.log("deleting " + req.params.id)
+        const review = await Review.findByIdAndDelete(req.params.id);
+        if (!review) {
+            return res.status(404).json({ message: "Review not found" });
+        }
+        res.status(200).json({ message: "Review deleted successfully" });
+    } catch (error) {
+        console.error("Error deleting review:", error);
+        res.status(500).json({ message: "Server error" });
+    }
+};

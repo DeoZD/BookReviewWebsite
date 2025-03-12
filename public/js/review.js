@@ -2,7 +2,7 @@ const reviewList = document.getElementById("reviews");
 function displayComments(reviews) {
     console.log("Updating comments:", reviews);
 
-    reviewList.innerHTML = ""; // Clear existing reviews
+    reviewList.innerHTML = "";
 
     reviews.forEach(review => {
         let reviewDiv = document.createElement("div");
@@ -28,16 +28,33 @@ function displayComments(reviews) {
         reviewParagraph.classList.add("paragraph");
         reviewParagraph.innerHTML = `<b>${review.userScore}</b> - ${review.content}`;
 
+        let deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+        deleteBtn.classList.add("delete-btn");
+        deleteBtn.addEventListener("click", async () => {
+            console.log("Deleting Review with ID:", review._id);
+            const res = await fetch(`/reviews/${review._id}`, { method: "DELETE" });
+            
+            if (res.ok) {
+                console.log("Review deleted successfully!");
+                reviewDiv.remove(); 
+            } else {
+                console.error("Failed to delete review.");
+            }
+        });
+        
+
         // Append elements
         reviewContent.appendChild(usernameSpan);
         reviewContent.appendChild(reviewParagraph);
         reviewDiv.appendChild(profileImg);
         reviewDiv.appendChild(reviewContent);
+        reviewDiv.appendChild(deleteBtn);
         reviewList.appendChild(reviewDiv);
     });
+
+    console.log("DOM updated with new reviews.");
 }
-
-
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -51,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log("Fetching reviews for", olid);
         const res = await fetch(`/reviews/${olid}`);
         const reviews = await res.json();
-        reviewList.innerHTML = "";  // Clear previous reviews
+        reviewList.innerHTML = ""; 
         displayComments(reviews); 
     }
 
@@ -59,24 +76,27 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault(); 
         console.log("form submitted");
         
-        const userID = "@admin";
-        const username = "admin123";
+        const userID = "admin_master";
         const userScore =  document.getElementById("user-rating").value;
         const content = document.getElementById("user-review").value;
 
         const res = await fetch("/reviews", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ olid, userID,  username, content, userScore})
+            body: JSON.stringify({ olid, userID, content, userScore})
         });
 
         if (res.ok) {
             document.getElementById("submit-btn").setAttribute("disabled", "true");
+            document.getElementById("user-review").value="";
+            document.getElementById("user-rating").value="";
             
-            await loadComments();  
         } else {
             console.error("Failed to submit review.");
         }
+
+        await loadComments();
+
     });
 
     loadComments();
