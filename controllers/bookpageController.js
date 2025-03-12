@@ -2,13 +2,25 @@ const axios = require('axios');
 const Book = require('../models/Book');
 
 exports.getBookInfo = async (req, res) => {
-try{
-    console.log(`getting info on ${req.query.olid}`)
-    const olid = req.query.olid
+    try {
+        const { olid, id } = req.query;  // Get identifier from query parameters
 
-    let book = await Book.findOne({ olid });
-    
-    if (!book){
+        if (!olid && !id) {
+            return res.status(400).send("Invalid request: Missing book identifier.");
+        }
+
+        let book;
+
+        if (olid) {
+            console.log(`Fetching book with OLID: ${olid}`);
+            book = await Book.findOne({ olid });
+        } else if (id) {
+            console.log(`Fetching book with MongoDB ID: ${id}`);
+            book = await Book.findById(id);
+        }
+
+
+    if (!book && olid){
         console.log(`Fetching book with OLID: ${olid} from API`);
         const bookResponse = await axios.get(`https://openlibrary.org/works/${olid}.json`);
         const bookData = bookResponse.data;
@@ -43,11 +55,10 @@ try{
     }
     
     res.render('bookpage', {book});
-
-    }catch(error) {
+    }catch (error) {
         console.error("Error fetching book data:", error);
         res.status(500).send("Error loading book info");
     }
 };
 
-exports.post
+exports.post;
