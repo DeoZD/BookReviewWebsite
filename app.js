@@ -15,22 +15,22 @@ const homeRoutes = require('./routes/homepageRoute')
 app.use('/', homeRoutes)
 
 const adminRoutes = require("./routes/adminpageRoute");
-app.use("/", adminRoutes);
+app.use("/admin", adminRoutes);
 
 const exploreRoutes = require("./routes/explorepageRoute");
-app.use("/", exploreRoutes);
+app.use("/explorepage", exploreRoutes);
 
 const bookRoutes = require('./routes/bookpageRoute')
-app.use('/', bookRoutes)
+app.use('/bookpage', bookRoutes)
 
 const reviewRoutes = require("./routes/reviewRoute");
-app.use("/", reviewRoutes)
+app.use("/reviews", reviewRoutes)
 
 const loginRoutes = require("./routes/loginpageRoute");
-app.use("/", loginRoutes);
+app.use("/login", loginRoutes);
 
 const signupRoutes = require("./routes/signuppageRoute");
-app.use("/", signupRoutes);
+app.use("/signup", signupRoutes);
 
 const server =  app.listen(port,() => {
     console.log(`listening to port ${port}`);
