@@ -4,11 +4,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const bookItems = document.querySelectorAll(".book-card");
   booksData = Array.from(bookItems).map((item) => {
     const title = item.querySelector("h3").textContent;
-    const coverID = item
+    const coverPath = item
       .querySelector("img")
       .src.match(/\/b\/id\/(\d+)-M.jpg/)[1];
     const _id = item.querySelector("a").href.split("id=")[1];
-    return { title, coverID, _id };
+    return { title, coverPath, _id };
   });
 });
 
@@ -37,7 +37,7 @@ function displayBooks(books) {
     link.href = `/bookpage?id=${book._id}`;
 
     const cover = document.createElement("img");
-    cover.src = `https://covers.openlibrary.org/b/id/${book.coverID}-M.jpg`;
+    cover.src = `https://covers.openlibrary.org/b/id/${book.coverPath}-M.jpg`;
     cover.alt = `${book.title} Cover`;
 
     const title = document.createElement("h3");
