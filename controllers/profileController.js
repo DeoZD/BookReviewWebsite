@@ -40,3 +40,23 @@ exports.showProfilePage = async (req, res) => {
         res.status(500).send("Error loading profile");
     }
 };
+
+exports.editProfile = async (req, res) => {
+    try {
+        const userId = req.user.id;
+        const profile = await Profile.findOne({ user: userId });
+
+        if (!profile) {
+            return res.status(403).send("Unauthorized: Cannot edit this profile.");
+        }
+
+        profile.bio = req.body.bio || profile.bio;
+        await profile.save();
+
+        res.redirect(`/profile/${userId}`);
+    } catch (error) {
+        console.error("Error updating profile:", error);
+        res.status(500).send("Error updating profile.");
+    }
+};
+
