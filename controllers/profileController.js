@@ -1,9 +1,15 @@
+const User = require("../models/User");
+const Profile = require("../models/Profile");
+const Review = require("../models/Review");
+
+
 exports.showProfilePage = async (req, res) => {
     try {
-        const userId = req.user?.id?.toString();
+        const userId = req.params.id;
+
         if (!userId) {
-            return res.status(401).send("Unauthorized: No user ID found.");
-        }
+            return res.redirect("/login");  // Redirect to login instead of showing an error
+        }        
 
         const user = await User.findById(userId, "username email profilePic").lean();
         if (!user) {
@@ -12,32 +18,14 @@ exports.showProfilePage = async (req, res) => {
 
         let profile = await Profile.findOne({ user: userId })
             .populate("booksRead", "title coverPath")
-            .populate("planToRead", "title coverPath")        
+            .populate("planToRead", "title coverPath")
             .lean() || { bio: "No bio available.", booksRead: [], planToRead: [] };
 
-        profile.bio ||= "No bio available.";
-        profile.booksRead ||= [];
-        profile.planToRead ||= [];
-
-        const reviews = await Review.find({ userID: userId })
-            .populate("olid", "title") 
-            .lean();
-        const reviewCount = reviews.length;
-
-        res.render("profile", { 
-            user, 
-            profile: {
-                bio: profile.bio,
-                booksRead: profile.booksRead || [],
-                planToRead: profile.planToRead || []
-            }, 
-            reviews, 
-            reviewCount 
-        });        
+        res.render("profile", { user, profile, reviews: [], reviewCount: 0 });
 
     } catch (error) {
-        console.error("Error fetching profile data:", error);
-        res.status(500).send("Error loading profile");
+        console.error("Error fetching profile:", error);
+        res.status(500).send("Error loading profile.");
     }
 };
 
