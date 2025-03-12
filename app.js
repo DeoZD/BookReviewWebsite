@@ -26,6 +26,12 @@ app.use('/bookpage', bookRoutes)
 const reviewRoutes = require("./routes/reviewRoute");
 app.use("/reviews", reviewRoutes)
 
+const loginRoutes = require("./routes/loginpageRoute");
+app.use("/login", loginRoutes);
+
+const signupRoutes = require("./routes/signuppageRoute");
+app.use("/signup", signupRoutes);
+
 const server =  app.listen(port,() => {
     console.log(`listening to port ${port}`);
 });
