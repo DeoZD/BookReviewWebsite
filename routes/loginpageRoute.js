@@ -3,7 +3,7 @@ const loginpageController = require("../controllers/loginpageController");
 
 const router = express.Router();
 
-router.get("/login", loginpageController.showLoginPage);
+router.get("/", loginpageController.showLoginPage);
 
 module.exports = router;
  
