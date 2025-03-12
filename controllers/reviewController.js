@@ -7,8 +7,6 @@ exports.getReviews = async (req, res) => {
         console.log("getting reviews...");
         const olid = req.params.olid;
         const reviews = await Review.find({ olid })
-           // .populate("userID", "username")
-        //    .sort({ createdAt: -1 });
 
         console.log("Fetched reviews:", reviews);
         res.json(reviews);
@@ -28,8 +26,14 @@ exports.postReview = async (req, res) => {
             return res.status(400).json({ message: "Error: userID is required." });
         }
 
-        const newReview = new Review({ olid, userID,  username, content, userScore});
-        console.log(newReview)
+        const newReview = new Review({
+            userID: user.userID,
+            username: user.username,
+            profilePic: user.profilePic || "/assets/user.png",
+            olid,
+            content,
+            userScore
+        });
         await newReview.save();
 
         const updatedComments = await Review.find({ olid });

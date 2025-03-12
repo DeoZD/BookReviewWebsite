@@ -8,22 +8,27 @@ function displayComments(reviews) {
         let reviewDiv = document.createElement("div");
         reviewDiv.classList.add("user-review");
 
+        // Profile image
         let profileImg = document.createElement("img");
-        profileImg.src = "/assets/profile-pic-1.png";  
+        profileImg.src = review.profilePic || "/assets/user.png";  
         profileImg.alt = "User Profile";
         profileImg.classList.add("profile-pic");
 
+        // Review content container
         let reviewContent = document.createElement("div");
         reviewContent.classList.add("review-content");
 
+        // Username + User ID
         let usernameSpan = document.createElement("span");
         usernameSpan.classList.add("username");
-        usernameSpan.innerHTML = review.username + " " + (review.userID || "Unknown User");
+        usernameSpan.innerHTML = `<b>${review.username} (@${review.userID})</b>`;
 
+        // Review text
         let reviewParagraph = document.createElement("p");
         reviewParagraph.classList.add("paragraph");
         reviewParagraph.innerHTML = `<b>${review.userScore}</b> - ${review.content}`;
 
+        // Append elements
         reviewContent.appendChild(usernameSpan);
         reviewContent.appendChild(reviewParagraph);
         reviewDiv.appendChild(profileImg);
@@ -67,9 +72,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (res.ok) {
             document.getElementById("submit-btn").setAttribute("disabled", "true");
-
-            const updatedComments = await res.json();
-            displayComments(updatedComments);  
+            
+            await loadComments();  
         } else {
             console.error("Failed to submit review.");
         }

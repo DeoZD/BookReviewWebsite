@@ -3,6 +3,7 @@ const Book = require('../models/Book');
 
 exports.getBookInfo = async (req, res) => {
 try{
+    console.log(`getting info on ${req.query.olid}`)
     const olid = req.query.olid
 
     let book = await Book.findOne({ olid });
