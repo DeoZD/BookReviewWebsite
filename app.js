@@ -14,6 +14,12 @@ app.use(express.urlencoded({ extended: true }));
 const homeRoutes = require('./routes/homepageRoute')
 app.use('/', homeRoutes)
 
+const adminRoutes = require("./routes/adminpageRoute");
+app.use("/admin", adminRoutes);
+
+const exploreRoutes = require("./routes/explorepageRoute");
+app.use("/explorepage", exploreRoutes);
+
 const bookRoutes = require('./routes/bookpageRoute')
 app.use('/bookpage', bookRoutes)
 
