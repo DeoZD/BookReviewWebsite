@@ -4,7 +4,7 @@ exports.explorepageController = async (req, res) => {
   try {
     const books = await Book.find();
 
-    res.render("explorePage", { books });
+    res.render("ExplorePage", { books });
   } catch (error) {
     res.send("Error loading explore page");
   }
