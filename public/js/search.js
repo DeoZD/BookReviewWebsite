@@ -4,9 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const bookItems = document.querySelectorAll(".book-card");
   booksData = Array.from(bookItems).map((item) => {
     const title = item.querySelector("h3").textContent;
-    const coverPath = item
-      .querySelector("img")
-      .src.match(/\/b\/id\/(\d+)-M.jpg/)[1];
+    const coverPath = item.querySelector("img").src;
     const _id = item.querySelector("a").href.split("id=")[1];
     return { title, coverPath, _id };
   });
@@ -37,8 +35,9 @@ function displayBooks(books) {
     link.href = `/bookpage?id=${book._id}`;
 
     const cover = document.createElement("img");
-    cover.src = `https://covers.openlibrary.org/b/id/${book.coverPath}`;
+    cover.src = book.coverPath;
     cover.alt = `${book.title} Cover`;
+    cover.classList.add("cover");
 
     const title = document.createElement("h3");
     title.textContent = book.title;

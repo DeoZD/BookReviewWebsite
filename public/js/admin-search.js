@@ -4,9 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const bookItems = document.querySelectorAll(".book-item");
   booksData = Array.from(bookItems).map((item) => {
     const title = item.querySelector(".title").textContent;
-    const coverPath = item
-      .querySelector(".cover")
-      .src.match(/\/b\/id\/(\d+)-M.jpg/)[1];
+    const coverPath = item.querySelector(".cover").src;
     const _id = item.querySelector(".btn-remove").getAttribute("data-book-id");
     return { title, coverPath, _id };
   });
@@ -37,7 +35,7 @@ function displayBooks(books) {
     details.classList.add("details");
 
     const cover = document.createElement("img");
-    cover.src = `${book.coverPath}`;
+    cover.src = book.coverPath;
     cover.alt = `${book.title} Cover`;
     cover.classList.add("cover");
 
