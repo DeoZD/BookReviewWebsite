@@ -39,7 +39,7 @@ exports.showProfilePage = async (req, res) => {
             { user: userId },
             { $setOnInsert: { bio: "This user has not added a bio yet.", planToRead: [] } },
             { new: true, upsert: true }
-        );        
+        ).populate("planToRead", "title coverPath");             
 
         const reviews = await Review.find({ userID: user.userID }).lean();
         const reviewCount = reviews.length;
@@ -102,7 +102,7 @@ exports.addToPlanToRead = async (req, res) => {
             { user: userId },
             { $addToSet: { planToRead: book._id } }, 
             { new: true, upsert: true }
-        ).populate("planToRead", "title coverPath");
+        ).populate("planToRead", "title coverPath");        
 
         console.log("Updated Profile:", profile);
 
