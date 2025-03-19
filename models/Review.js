@@ -1,13 +1,13 @@
 const mongoose = require("mongoose");
 
 const reviewSchema = new mongoose.Schema({
-    bookID: { type: String, ref: "Book", required: true},
-    userID: { type: String, ref: "User", required: true},
-    username: { type: String, ref: "User", required: true},
+    bookID: { type: mongoose.Schema.Types.ObjectId, ref: "Book", required: true },
+    userID: { type: String, required: true }, 
+    username: { type: String, required: true },
     profilePic: { type: String, default: "/assets/user.png" },
-    content: { type: String, required: true},
-    userScore: { type: Number, required: true},
-    createdAt: {type:Date, default: Date.now}
+    content: { type: String, required: true },
+    userScore: { type: Number, required: true },
+    createdAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model("review", reviewSchema);
+module.exports = mongoose.model("Review", reviewSchema);

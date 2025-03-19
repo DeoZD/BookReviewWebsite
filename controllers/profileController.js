@@ -37,9 +37,9 @@ exports.showProfilePage = async (req, res) => {
 
         let profile = await Profile.findOneAndUpdate(
             { user: userId },
-            { $setOnInsert: { bio: "This user has not added a bio yet.", booksRead: [], planToRead: [] } },
+            { $setOnInsert: { bio: "This user has not added a bio yet.", planToRead: [] } },
             { new: true, upsert: true }
-        ).populate("planToRead", "title coverPath"); 
+        );        
 
         const reviews = await Review.find({ userID: user.userID }).lean();
         const reviewCount = reviews.length;
