@@ -3,10 +3,9 @@ const router = express.Router();
 const reviewController = require("../controllers/reviewController");
 const profileController = require("../controllers/profileController");
 
+router.get("/:olid", reviewController.getReviews);
 
-router.get("/:id", reviewController.getReviews);  
-
-router.post("/", reviewController.postReview); 
+router.post("/:olid",  reviewController.postReview);
 
 router.delete("/:id", reviewController.deleteReview);  
 
