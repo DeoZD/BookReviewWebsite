@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const reviewSchema = new mongoose.Schema({
-    olid: { type: String, ref: "Book", required: true},
+    bookID: { type: String, ref: "Book", required: true},
     userID: { type: String, ref: "User", required: true},
     username: { type: String, ref: "User", required: true},
     profilePic: { type: String, default: "/assets/user.png" },

@@ -4,27 +4,26 @@ const bookpageController = require('../controllers/bookpageController');
 const Book = require("../models/Book");
 const Review = require("../models/Review");
 
+router.get("/bookpage", bookpageController.getBookInfo);
 
-
-router.get("/bookpage", bookpageController.getBookInfo)
-
-router.get("/edit-book/:olid", async (req, res) => {
+router.get("/edit-book/:id", async (req, res) => {
     console.log("getting book...");
-    const book = await Book.findOne({ olid: req.params.olid });
+    
+    const book = await Book.findOne({ _id: req.params.id });
     if (!book) return res.status(404).send("Book not found");
     res.render("bookpageform", { book });
 });
 
-router.put("/update-book/:olid", async (req, res) => {
+router.put("/update-book/:id", async (req, res) => {
     try {
-        const { olid } = req.params;
-        console.log("Updating book with OLID:", olid);
+        const id = req.params.id;  
+        console.log("Updating book with ID:", id);
 
         const updatedBook = req.body;
-        const book = await Book.findOneAndUpdate({ olid }, updatedBook, { new: true });
+        const book = await Book.findOneAndUpdate({ _id: id }, updatedBook, { new: true });
 
         if (!book) return res.status(404).json({ message: "Book not found" });
-        
+
         res.json({ message: "Book updated successfully", book });
     } catch (error) {
         console.error("Error updating book:", error);
@@ -32,15 +31,15 @@ router.put("/update-book/:olid", async (req, res) => {
     }
 });
 
-router.delete("/:olid", async (req, res) => {
+router.delete("/:id", async (req, res) => {
     try {
-        const { olid } = req.params;
+        const id = req.params.id;  
+        console.log("Deleting book with ID:", id);
 
-        console.log("Deleting book with OLID:", olid);
+        
+        await Review.deleteMany({ bookId: id });
 
-        await Review.deleteMany({ olid });
-
-        const book = await Book.findOneAndDelete({ olid });
+        const book = await Book.findOneAndDelete({ _id: id });
 
         if (!book) return res.status(404).json({ message: "Book not found" });
 
@@ -52,4 +51,3 @@ router.delete("/:olid", async (req, res) => {
 });
 
 module.exports = router;
-
