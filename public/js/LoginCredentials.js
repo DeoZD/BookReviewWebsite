@@ -15,12 +15,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify({ email, password })
             });
 
-            const data = await response.text();
+            const data = await response.json();
 
-            if (data.includes("/profile?id=")) {
-                window.location.href = data;
+            if (data.redirectURL) {
+                window.location.href = data.redirectURL;
             } else {
-                alert(data);
+                alert(data.message);
             }
         });
     }
@@ -31,19 +31,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const email = document.getElementById("email").value;
             const password = document.getElementById("password").value;
+            const username = document.getElementById("username").value;
 
-            const response = await fetch("/login", {
+            const response = await fetch("/signup", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({ email, password, username})
             });
 
-            const data = await response.text();
+            const data = await response.json();
 
-            if (data.includes("/profile?id=")) {
-                window.location.href = data;
+            if (data.redirectURL) {
+                window.location.href = data.redirectURL;
             } else {
-                alert(data);
+                alert(data.message);
             }
         });
     }
