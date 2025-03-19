@@ -152,6 +152,11 @@ body {
 }
 
 .review-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
     cursor: pointer;
     margin: 5px 0;
     padding: 10px;
@@ -162,6 +167,10 @@ body {
 
 .review-item:hover {
     background: #A0A760;
+}
+
+.review-text {
+    flex: 1;
 }
 
 .review-content.active {
@@ -176,6 +185,12 @@ body {
     border-radius: 5px;
     color: white;
     transition: all 0.3s ease-in-out;
+}
+
+.review-content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
 }
 
 .plan-to-read {

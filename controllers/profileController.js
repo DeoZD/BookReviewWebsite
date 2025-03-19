@@ -2,14 +2,30 @@ const User = require("../models/User");
 const Profile = require("../models/Profile");  
 const Review = require("../models/Review"); 
 const Book = require("../models/Book");
+const axios = require("axios");
 
+async function fetchBookDetails(olid) {
+    try {
+        const response = await axios.get(`https://openlibrary.org/works/${olid}.json`);
+        if (response.data) {
+            return {
+                title: response.data.title || "Unknown Book",
+                coverPath: `https://covers.openlibrary.org/b/olid/${olid}-M.jpg`,
+                olid,
+            };
+        }
+    } catch (error) {
+        console.error(`Error fetching book details for OLID: ${olid}`, error);
+    }
+    return { title: "Unknown Book", coverPath: "/assets/placeholder.jpg", olid };
+}
 
 exports.showProfilePage = async (req, res) => {
+    
     console.log("User ID received:", req.params.id);
 
     try {
         let userId = req.params.id;
-
         if (!userId) {
             return res.status(400).send("User ID is required.");
         }
@@ -23,20 +39,27 @@ exports.showProfilePage = async (req, res) => {
             { user: userId },
             { $setOnInsert: { bio: "This user has not added a bio yet.", booksRead: [], planToRead: [] } },
             { new: true, upsert: true }
-        );
-        
+        ).populate("planToRead", "title coverPath"); 
 
-        const reviews = await Review.find({ userID: userId })
-            .populate("bookID", "title coverPath") 
-            .sort({ createdAt: -1 }) 
-            .lean();
+        const reviews = await Review.find({ userID: user.userID }).lean();
         const reviewCount = reviews.length;
 
+        console.log("Fetched Reviews Before Processing:", reviews);
+
+        const reviewDetails = await Promise.all(
+            reviews.map(async (review) => {
+                const book = await fetchBookDetails(review.olid);
+                return { ...review, book };
+            })
+        );
+
+        console.log("Fetched Reviews with Book Data:", reviewDetails);
+
         const books = await Book.find({}, "title _id coverPath").lean();
-        console.log("Books fetched:", books);
+        const planToReadBooks = profile.planToRead || [];
 
+        res.render("profile", { user, profile, reviews: reviewDetails, reviewCount, books, planToReadBooks });
 
-        res.render("profile", { user, profile, reviews, reviewCount, books });
     } catch (error) {
         console.error("Error loading profile:", error);
         res.status(500).send("Error loading profile.");
@@ -63,17 +86,16 @@ exports.editProfile = async (req, res) => {
 
 exports.addToPlanToRead = async (req, res) => {
     try {
-        const userId = req.params.id;  
+        const userId = req.params.id;
         const { bookID } = req.body;
-        const book = await Book.findById(bookID);
-        console.log("Book Found:", book); 
-        if (!book) {
-            return res.status(404).json({ message: "Book not found." });
-        }
-
 
         if (!bookID) {
             return res.status(400).json({ message: "Book ID is required." });
+        }
+
+        const book = await Book.findById(bookID, "title coverPath");
+        if (!book) {
+            return res.status(404).json({ message: "Book not found." });
         }
 
         const profile = await Profile.findOneAndUpdate(
@@ -81,15 +103,12 @@ exports.addToPlanToRead = async (req, res) => {
             { $addToSet: { planToRead: book._id } }, 
             { new: true, upsert: true }
         ).populate("planToRead", "title coverPath");
-        
-        console.log("Updated Profile:", profile);                   
+
+        console.log("Updated Profile:", profile);
 
         res.status(200).json({ message: "Book added to Plan to Read", profile });
     } catch (error) {
         console.error("Error adding book:", error);
         res.status(500).json({ message: "Error adding book" });
     }
-    console.log("Received request to add book:", req.body);
-    console.log("User ID:", req.params.id);
-    console.log("Book ID:", req.body.bookID);
 };

@@ -34,7 +34,6 @@
                     <% } %>
 
                     <div class="profile-stats">
-                        <span><b>Books Read:</b> <%= profile.booksRead.length %></span>
                         <span><b>Books Reviewed:</b> <%= reviewCount %></span>
                         <span><b>Pending Reads:</b> <%= profile.planToRead.length %></span>
                     </div>
@@ -42,28 +41,22 @@
             </div>
         
             <div class="profile-content">
-                <div class="section-title"><b>Books Read</b></div>
-                <ul class="books">
-                    <% profile.booksRead.forEach(book => { %>
-                        <li class="book-item">
-                            <img src="<%= book.coverPath %>" alt="<%= book.title %>" class="book-cover">
-                            <span class="book-title"><%= book.title %></span>
-                        </li>
-                    <% }) %>
-                </ul>
-                
                 <div class="section-title"><b>Reviews</b></div>
                 <ul class="reviews">
                     <% reviews.forEach((review, index) => { %>
                         <li class="review-item" onclick="toggleReview('review<%= index %>')">
-                            <img src="<%= review.bookID ? review.bookID.coverPath : '/assets/placeholder.jpg' %>" 
-                                 alt="<%= review.bookID ? review.bookID.title : 'Unknown Book' %>" 
-                                 class="book-cover">
-                            "<%= review.bookID ? review.bookID.title : "Unknown Book" %>" - <%= review.userScore %>/5
-                            <div id="review<%= index %>" class="review-content"><%= review.content %></div>
+                            <div class="review-content-wrapper">
+                                <img src="<%= review.book ? review.book.coverPath : '/assets/placeholder.jpg' %>" 
+                                    alt="<%= review.book ? review.book.title : 'Unknown Book' %>" 
+                                    class="book-cover">
+                                <div class="review-text">
+                                    <b><%= review.book ? review.book.title : "Unknown Book" %></b> - <%= review.userScore %>/5
+                                    <div id="review<%= index %>" class="review-content"><%= review.content %></div>
+                                </div>
+                            </div>
                         </li>
                     <% }) %>
-                </ul>                
+                </ul>   
             </div>
         </div>
 
