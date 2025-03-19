@@ -56,7 +56,7 @@
                 <ul class="reviews">
                     <% reviews.forEach((review, index) => { %>
                         <li class="review-item" onclick="toggleReview('review<%= index %>')">
-                            "<%= review.olid.title %>" - <%= review.userScore %>/5
+                            "<%= review.olid ? review.olid.title : 'Unknown Book' %>" - <%= review.userScore %>/5
                             <div id="review<%= index %>" class="review-content"><%= review.content %></div>
                         </li>
                     <% }) %>
@@ -80,10 +80,18 @@
     <%- include('partials/footer') %>
 
     <script>
-        function toggleReview(reviewId) {
-            var review = document.getElementById(reviewId);
-            review.style.display = review.style.display === "block" ? "none" : "block";
+        const editBtn = document.getElementById("edit-profile-btn");
+        if (editBtn) {
+            editBtn.addEventListener("click", () => {
+                const form = document.getElementById("edit-profile-form");
+                form.style.display = form.style.display === "none" ? "block" : "none";
+            });
         }
+
+        function toggleReview(reviewId) {
+            document.getElementById(reviewId).classList.toggle("active");
+        }
+
         document.getElementById("edit-profile-btn").addEventListener("click", () => {
             document.getElementById("edit-profile-form").style.display = "block";
         });

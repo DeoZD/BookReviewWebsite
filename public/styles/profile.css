@@ -164,6 +164,10 @@ body {
     background: #A0A760;
 }
 
+.review-content.active {
+    display: block;
+}
+
 .review-content {
     display: none;
     margin-top: 5px;
@@ -171,6 +175,7 @@ body {
     background: #1B4750;
     border-radius: 5px;
     color: white;
+    transition: all 0.3s ease-in-out;
 }
 
 .plan-to-read {
