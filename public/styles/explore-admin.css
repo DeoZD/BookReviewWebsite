@@ -117,8 +117,22 @@ footer {
   flex-basis: 70%;
 }
 
-.add-book-form .submit {
-  margin-left: auto;
+#error-message {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  color: red;
+}
+
+.add-book-form .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+#search-olid-button {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  color: #333;
 }
 
 .not-found-container {

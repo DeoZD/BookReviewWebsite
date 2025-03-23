@@ -1,9 +1,63 @@
 const addBookButton = document.getElementById("add-book-button");
 const addBookDialog = document.getElementById("add-book-dialog");
 const addBookForm = document.getElementById("add-book-form");
+const searchOlidButton = document.getElementById("search-olid-button");
 
 addBookButton.addEventListener("click", () => {
   addBookDialog.showModal();
+});
+
+searchOlidButton.addEventListener("click", async () => {
+  const olid = document.getElementById("olid-input").value;
+  const errorMessage = document.getElementById("error-message");
+  const response = await fetch(`https://openlibrary.org/works/${olid}.json`);
+
+  const data = await response.json();
+
+  if (response.ok) {
+    errorMessage.textContent = "";
+
+    document.getElementById("title-input").value = data.title;
+    document.getElementById("summary-input").value = data.description
+      ? data.description.value
+      : "";
+    document.getElementById("date-input").value = data.created.value
+      ? new Date(data.created.value).toISOString().split("T")[0]
+      : "";
+    document.getElementById(
+      "cover-input"
+    ).value = `https://covers.openlibrary.org/b/id/${data.covers[0]}-L.jpg`;
+  } else {
+    errorMessage.textContent = "Book not found";
+  }
+
+  const authors = [];
+
+  if (data.authors) {
+    const authorQueries = data.authors.map((author) =>
+      author.author.key.split("/").pop()
+    );
+
+    const authorsResponse = await Promise.all(
+      authorQueries.map((query) =>
+        fetch(
+          `https://openlibrary.org/authors/${encodeURIComponent(query)}.json`
+        )
+      )
+    );
+
+    const authorData = await Promise.all(
+      authorsResponse.map((response) => response.json())
+    );
+
+    authorData.forEach((author) => {
+      authors.push(author.name);
+    });
+  }
+
+  if (authors.length > 0) {
+    document.getElementById("author-input").value = authors.join(", ");
+  }
 });
 
 addBookForm.addEventListener("submit", (event) => {

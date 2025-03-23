@@ -60,46 +60,49 @@
               enctype="multipart/form-data"
             >
               <label>
+                OLID:
+                <input type="text" id="olid-input" name="olid" />
+              </label>
+
+              <label>
                 Title:
-                <input type="text" name="title" />
+                <input type="text" id="title-input" name="title" />
               </label>
 
               <label>
                 Authors:
-                <input type="text" name="authors" />
+                <input type="text" id="author-input" name="authors" />
               </label>
 
               <label>
                 Summary:
-                <textarea name="summary" rows="3"></textarea>
-              </label>
-
-              <label>
-                Score:
-                <input type="number" name="score" />
+                <textarea name="summary" id="summary-input" rows="3"></textarea>
               </label>
 
               <label>
                 Publisher:
-                <input type="text" name="publisher" />
+                <input type="text" id="publisher-input" name="publisher" />
               </label>
 
               <label>
                 Publish Date:
-                <input type="date" name="publishDate" />
+                <input type="date" id="date-input" name="publishDate" />
               </label>
 
               <label>
                 Cover Path:
-                <input type="text" name="coverPath" />
+                <input type="text" id="cover-input" name="coverPath" />
               </label>
 
-              <label>
-                OLID:
-                <input type="text" name="olid" />
-              </label>
+              <div id="error-message"></div>
 
-              <button class="submit" type="submit">Add</button>
+              <div class="actions">
+                <button type="button" id="search-olid-button">
+                  Search with OLID
+                </button>
+
+                <button type="submit">Add</button>
+              </div>
             </form>
           </dialog>
         </div>
