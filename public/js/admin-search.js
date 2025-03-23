@@ -25,7 +25,26 @@ document.getElementById("searchButton").addEventListener("click", () => {
 
 function displayBooks(books) {
   const bookList = document.getElementById("bookList");
+  const mainElement = document.querySelector("main");
   bookList.innerHTML = "";
+
+  // Remove any existing "not-found-container" from the main element
+  const existingNotFound = mainElement.querySelector(".not-found-container");
+  if (existingNotFound) {
+    existingNotFound.remove();
+  }
+
+  if (books.length === 0) {
+    const notFoundContainer = document.createElement("div");
+    notFoundContainer.classList.add("not-found-container");
+
+    const notFoundMessage = document.createElement("h2");
+    notFoundMessage.textContent = "No books found";
+
+    notFoundContainer.appendChild(notFoundMessage);
+    mainElement.appendChild(notFoundContainer);
+    return;
+  }
 
   books.forEach((book) => {
     const bookItem = document.createElement("div");
