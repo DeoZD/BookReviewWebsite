@@ -15,16 +15,17 @@
     />
   </head>
   <body>
-    <%-include('../partials/navbar')%>
+    <div class="outer-container">
+      <%-include('../partials/navbar')%>
 
-    <main class="container">
-      <h1>Explore</h1>
+      <main class="container">
+        <h1>Explore</h1>
 
-      <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search items..." />
+        <div class="search-container">
+          <input type="text" id="searchInput" placeholder="Search items..." />
 
-        <div class="actions">
-          <!-- <div class="select-wrapper">
+          <div class="actions">
+            <!-- <div class="select-wrapper">
             <select class="tags">
               <option value="all">All</option>
               <option value="fantasy">Fantasy</option>
@@ -39,91 +40,91 @@
             </select>
           </div> -->
 
-          <button id="searchButton">Search</button>
-        </div>
-      </div>
-
-      <div class="action-panel">
-        <button id="add-book-button">Add Book</button>
-
-        <dialog id="add-book-dialog">
-          <div class="header">
-            <h2>Add Book</h2>
-
-            <button class="close" onclick="addBookDialog.close()">X</button>
+            <button id="searchButton">Search</button>
           </div>
-
-          <form
-            id="add-book-form"
-            class="add-book-form"
-            enctype="multipart/form-data"
-          >
-            <label>
-              Title:
-              <input type="text" name="title" />
-            </label>
-
-            <label>
-              Authors:
-              <input type="text" name="authors" />
-            </label>
-
-            <label>
-              Summary:
-              <textarea name="summary" rows="3"></textarea>
-            </label>
-
-            <label>
-              Score:
-              <input type="number" name="score" />
-            </label>
-
-            <label>
-              Publisher:
-              <input type="text" name="publisher" />
-            </label>
-
-            <label>
-              Publish Date:
-              <input type="date" name="publishDate" />
-            </label>
-
-            <label>
-              Cover Path:
-              <input type="text" name="coverPath" />
-            </label>
-
-            <label>
-              OLID:
-              <input type="text" name="olid" />
-            </label>
-
-            <button class="submit" type="submit">Add</button>
-          </form>
-        </dialog>
-      </div>
-
-      <div class="book-list" id="bookList">
-        <% books.forEach(book => { %>
-        <div class="book-item">
-          <div class="details">
-            <img
-              src="<%= book.coverPath %>"
-              alt="<%= book.title %> Cover"
-              class="cover"
-            />
-            <h2 class="title"><%= book.title %></h2>
-          </div>
-          <button class="btn-remove" data-book-id="<%= book._id %>">
-            Remove
-          </button>
         </div>
-        <% }); %>
-      </div>
-    </main>
 
-    <%-include('../partials/footer')%>
+        <div class="action-panel">
+          <button id="add-book-button">Add Book</button>
 
+          <dialog id="add-book-dialog">
+            <div class="header">
+              <h2>Add Book</h2>
+
+              <button class="close" onclick="addBookDialog.close()">X</button>
+            </div>
+
+            <form
+              id="add-book-form"
+              class="add-book-form"
+              enctype="multipart/form-data"
+            >
+              <label>
+                Title:
+                <input type="text" name="title" />
+              </label>
+
+              <label>
+                Authors:
+                <input type="text" name="authors" />
+              </label>
+
+              <label>
+                Summary:
+                <textarea name="summary" rows="3"></textarea>
+              </label>
+
+              <label>
+                Score:
+                <input type="number" name="score" />
+              </label>
+
+              <label>
+                Publisher:
+                <input type="text" name="publisher" />
+              </label>
+
+              <label>
+                Publish Date:
+                <input type="date" name="publishDate" />
+              </label>
+
+              <label>
+                Cover Path:
+                <input type="text" name="coverPath" />
+              </label>
+
+              <label>
+                OLID:
+                <input type="text" name="olid" />
+              </label>
+
+              <button class="submit" type="submit">Add</button>
+            </form>
+          </dialog>
+        </div>
+
+        <div class="book-list" id="bookList">
+          <% books.forEach(book => { %>
+          <div class="book-item">
+            <div class="details">
+              <img
+                src="<%= book.coverPath %>"
+                alt="<%= book.title %> Cover"
+                class="cover"
+              />
+              <h2 class="title"><%= book.title %></h2>
+            </div>
+            <button class="btn-remove" data-book-id="<%= book._id %>">
+              Remove
+            </button>
+          </div>
+          <% }); %>
+        </div>
+      </main>
+
+      <%-include('../partials/footer')%>
+    </div>
     <script src="../js/bookform.js"></script>
     <script src="../js/admin-search.js"></script>
   </body>

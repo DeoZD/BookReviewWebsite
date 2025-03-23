@@ -15,16 +15,17 @@
     />
   </head>
   <body>
-    <%-include('partials/navbar')%>
+    <div class="outer-container">
+      <%-include('partials/navbar')%>
 
-    <main class="container">
-      <h1>Explore</h1>
+      <main class="container">
+        <h1>Explore</h1>
 
-      <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search..." />
+        <div class="search-container">
+          <input type="text" id="searchInput" placeholder="Search..." />
 
-        <div class="actions">
-          <!-- <div class="select-wrapper">
+          <div class="actions">
+            <!-- <div class="select-wrapper">
             <select class="tags">
               <option value="all">All</option>
               <option value="fantasy">Fantasy</option>
@@ -39,27 +40,28 @@
             </select>
           </div> -->
 
-          <button id="searchButton">Search</button>
+            <button id="searchButton">Search</button>
+          </div>
         </div>
-      </div>
 
-      <div class="book-list" id="bookList">
-        <% books.forEach(book => { %>
-        <div class="book-card">
-          <a href="/bookpage?id=<%= book._id %>">
-            <img
-              src="<%=book.coverPath%>"
-              class="cover"
-              alt="<%= book.title %> Cover"
-            />
-            <h3><%= book.title %></h3>
-          </a>
+        <div class="book-list" id="bookList">
+          <% books.forEach(book => { %>
+          <div class="book-card">
+            <a href="/bookpage?id=<%= book._id %>">
+              <img
+                src="<%=book.coverPath%>"
+                class="cover"
+                alt="<%= book.title %> Cover"
+              />
+              <h3><%= book.title %></h3>
+            </a>
+          </div>
+          <% }); %>
         </div>
-        <% }); %>
-      </div>
-    </main>
+      </main>
 
-    <%-include('partials/footer')%>
+      <%-include('partials/footer')%>
+    </div>
 
     <script src="js/search.js"></script>
   </body>
