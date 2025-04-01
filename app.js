@@ -2,6 +2,8 @@ const port = 3000;
 const express = require('express');
 const app = express();
 const connectDB = require('./config/database');
+const session = require("express-session");
+const passport = require("passport");
 
 require("./models/User");
 require("./models/Profile");
@@ -14,6 +16,14 @@ app.use(express.static("public"));
 app.set('view engine', 'ejs');
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(
+    session({
+    secret: process.env.SESSION_SECRET,
+    saveUninitialized: false,
+    resave: false,
+    cookie: { secure: false }
+})
+);  
 
 const homeRoutes = require('./routes/homepageRoute')
 app.use('/', homeRoutes)
@@ -45,6 +55,7 @@ app.use("/", signupRoutes);
 
 const profileRoutes = require("./routes/profileRoute");
 app.use("/profile", profileRoutes);
+
 
 const server =  app.listen(port,() => {
     console.log(`listening to port ${port}`);

@@ -2,8 +2,13 @@ const axios = require('axios');
 const Book = require('../models/Book');
 
 exports.getBookInfo = async (req, res) => {
+    if (!req.session.userID) {
+        return res.redirect("/login");
+    }
+    
     try {
-        const { olid, id } = req.query;  // Get identifier from query parameters
+        
+        const { olid, id } = req.query;
 
         if (!olid && !id) {
             return res.status(400).send("Invalid request: Missing book identifier.");
