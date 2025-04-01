@@ -53,6 +53,9 @@ app.use("/", loginRoutes);
 const signupRoutes = require("./routes/passwordRoute");
 app.use("/", signupRoutes);
 
+const logoutRoutes = require("./routes/passwordRoute");
+app.use("/", logoutRoutes);
+
 const profileRoutes = require("./routes/profileRoute");
 app.use("/profile", profileRoutes);
 

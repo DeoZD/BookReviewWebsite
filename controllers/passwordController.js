@@ -1,7 +1,5 @@
 const User = require('../models/User');
-const Password = require('../models/Password');
 const Profile = require('../models/Profile');
-const mongoose = require('mongoose');
 const bcrypt = require("bcryptjs"); 
 
 exports.signup = async (req, res) => {
@@ -22,8 +20,6 @@ exports.signup = async (req, res) => {
 
         const objectID = newUser._id;
         const userID = objectID.toString();
-
-        console.log("user id is " + userID)
 
         const newProfile = new Profile({ user: objectID });
         await newProfile.save();
@@ -58,7 +54,7 @@ exports.postlogin = async (req, res) => {
             return res.status(400).json({ message: "Wrong Password" });
         }
 
-       console.log("logging in")
+       console.log("Logging in...")
         req.session.userID = user._id;
         req.session.username = user.username;
         req.session.isAuthenticated = true;
@@ -72,7 +68,11 @@ exports.postlogin = async (req, res) => {
 };
 
 exports.logout = (req, res) => {
-    req.logout(() => {
-        res.redirect("/login");
+    req.session.destroy((err) => {
+        if (err) {
+            return res.status(500).send('Error destroying session');
+        }
+        res.clearCookie('connect.sid');
+        res.redirect('/loginpage');
     });
 };
