@@ -1,10 +1,19 @@
 const Book = require("../models/Book");
+const User = require("../models/User");
 
 exports.adminController = async (req, res) => {
   try {
+    const userID = req.session.userID || null;
+
     const books = await Book.find();
 
-    res.render("admin/ExplorePage", { books });
+    const user = await User.findById(userID);
+
+    if (!user || !user.role || user.role !== "admin") {
+      return res.redirect("/");
+    }
+
+    res.render("admin/ExplorePage", { userID, books });
   } catch (error) {
     console.error("Error fetching books:", error);
     res.status(500).send("Error loading books");
