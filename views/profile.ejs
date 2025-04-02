@@ -31,6 +31,9 @@
                             <button type="submit">Save</button>
                         </form>
                     <% } %>
+                    <% if (user.role.toString() === "admin") { %>
+                        <a href="/admin/explorepage"><button id="admin-btn">Explore as Admin</button></a>
+                    <% } %>
                     <div class="profile-stats">
                         <span><b>Books Reviewed:</b> <%= reviewCount %></span>
                         <span><b>Pending Reads:</b> <%= profile.planToRead.length %></span>

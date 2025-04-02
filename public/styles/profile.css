@@ -233,3 +233,18 @@ footer {
         align-items: center;
     }
 }
+
+#admin-btn {
+    width: 225px;
+    background-color: #8EBD90;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+#admin-btn:hover {
+    background-color: #6DAA7C;
+}
