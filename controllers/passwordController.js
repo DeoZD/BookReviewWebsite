@@ -61,6 +61,7 @@ exports.postlogin = async (req, res) => {
 
         console.log("Logging in...")
         req.session.userID = user._id;
+        req.session.role = user.role;
         req.session.username = user.username;
         req.session.isAuthenticated = true;
  

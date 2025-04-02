@@ -9,7 +9,7 @@ const adminMiddleware = require("../middleware/adminMiddleware");
 
 router.get("/bookpage", authMiddleware, bookpageController.getBookInfo);
 
-router.put("/update-book/:olid",adminMiddleware, bookpageController.updateBook);
+router.put("/update-book/:olid",authMiddleware, bookpageController.updateBook);
 
 router.delete("/:olid", adminMiddleware,bookpageController.deleteBook);
 
