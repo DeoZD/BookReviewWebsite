@@ -71,12 +71,13 @@
                     <button type="submit" disabled>Add to Plan</button>
                 </form>                               
                 <% profile.planToRead.forEach(book => { %>
-                    <div class="book-card">
+                    <div class="book-card" data-book-id="<%= book._id %>">
                         <img src="<%= book.coverPath ? book.coverPath : '/assets/placeholder.jpg' %>" 
                              alt="<%= book.title %>" class="book-cover">
                         <div class="book-title"><%= book.title %></div>
+                        <button class="remove-book-btn">Remove</button>
                     </div>
-                <% }) %>                
+                <% }) %>                                                                              
             </div>
         </div>        
     </div>
@@ -202,6 +203,30 @@
             });
         });
 
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".remove-book-btn").forEach(button => {
+                button.addEventListener("click", async (event) => {
+                    const bookCard = event.target.closest(".book-card");
+                    const bookId = bookCard.dataset.bookId;
+                    const userId = "<%= user._id %>"; 
+
+                    try {
+                        const response = await fetch(`/profile/${userId}/plan-to-read/${bookId}`, {
+                            method: "DELETE",
+                        });
+
+                        const data = await response.json();
+                        if (response.ok) {
+                            bookCard.remove();
+                        } else {
+                            console.error("Error:", data.message);
+                        }
+                    } catch (error) {
+                        console.error("Error deleting book:", error);
+                    }
+                });
+            });
+        });
     </script>
 </body>
 </html>

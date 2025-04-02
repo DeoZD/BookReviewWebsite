@@ -120,3 +120,26 @@ exports.addToPlanToRead = async (req, res) => {
         res.status(500).json({ message: "Error adding book" });
     }
 };
+
+exports.removeFromPlanToRead = async (req, res) => {
+    try {
+        const userId = req.params.id;
+        const bookId = req.params.bookId;
+
+        const profile = await Profile.findOneAndUpdate(
+            { user: userId },
+            { $pull: { planToRead: bookId } }, 
+            { new: true }
+        );
+
+        if (!profile) {
+            return res.status(404).json({ message: "Profile not found" });
+        }
+
+        res.status(200).json({ message: "Book removed from Plan to Read", profile });
+    } catch (error) {
+        console.error("Error removing book:", error);
+        res.status(500).json({ message: "Error removing book" });
+    }
+};
+
