@@ -18,8 +18,16 @@ router.get("/search", async (req, res) => {
     if (!query) return res.json([]);
 
     try {
+        let searchPattern;
+        
+        if (query.length === 1) {
+            searchPattern = new RegExp(`^${query}`, "i"); 
+        } else {
+            searchPattern = new RegExp(query, "i");
+        }
+
         const books = await Book.find(
-            { title: new RegExp(query, "i") }, 
+            { title: searchPattern }, 
             "title _id coverPath"
         ).limit(5);
 

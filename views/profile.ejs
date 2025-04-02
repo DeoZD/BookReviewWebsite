@@ -106,16 +106,23 @@
             const submitButton = document.querySelector(".add-to-plan-form button");
 
             async function fetchBooks(query) {
-                if (query.length < 2) {
+                if (query.length === 0) {
                     resultsList.innerHTML = "";
                     return;
                 }
 
                 try {
+                    let searchQuery;
+                    if (query.length === 1) {
+                        searchQuery = { title: new RegExp(`^${query}`, "i") };
+                    } else {
+                        searchQuery = { title: new RegExp(query, "i") };
+                    }
+
                     const response = await fetch(`/bookpage/search?q=${encodeURIComponent(query)}`);
                     const books = await response.json();
 
-                    console.log("Fetched Books:", books); // Debugging line
+                    console.log("Fetched Books:", books); 
 
                     if (books.length === 0) {
                         resultsList.innerHTML = `<li class="no-results">No results found</li>`;
@@ -155,6 +162,46 @@
                 }
             });
         });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.querySelector(".add-to-plan-form");
+            if (!form) return;
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault(); 
+
+                const userId = form.dataset.userId; 
+                const bookId = document.getElementById("selected-book-id").value;
+
+                if (!bookId) {
+                    console.error("No book selected");
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/profile/${userId}/plan-to-read`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ bookID: bookId }),
+                    });
+
+                    const data = await response.json();
+                    console.log("Server Response:", data);
+
+                    if (response.ok) {
+                        alert("Book added successfully!"); 
+                        location.reload(); 
+                    } else {
+                        alert("Error: " + data.message);
+                    }
+                } catch (error) {
+                    console.error("Error adding book:", error);
+                }
+            });
+        });
+
     </script>
 </body>
 </html>

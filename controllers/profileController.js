@@ -24,6 +24,7 @@ async function fetchBookDetails(olid) {
 exports.showProfilePage = async (req, res) => {
     
     console.log("User ID received:", req.session.userID);
+    
     try {
         let userId = req.session.userID;
         if (!userId) {
@@ -58,6 +59,7 @@ exports.showProfilePage = async (req, res) => {
 
         const books = await Book.find({}, "title _id coverPath").lean();
         const planToReadBooks = profile.planToRead || [];
+        console.log("Profile planToRead:", profile.planToRead);
 
         let userID = user.userID;
         res.render("profile", { user, profile, reviews: reviewDetails, reviewCount, books, planToReadBooks, userID });
@@ -95,16 +97,20 @@ exports.addToPlanToRead = async (req, res) => {
             return res.status(400).json({ message: "Book ID is required." });
         }
 
+        console.log("Received bookID:", bookID);
+
         const book = await Book.findById(bookID, "title coverPath");
         if (!book) {
             return res.status(404).json({ message: "Book not found." });
         }
 
+        console.log("Book found:", book);
+
         const profile = await Profile.findOneAndUpdate(
             { user: userId },
             { $addToSet: { planToRead: book._id } }, 
             { new: true, upsert: true }
-        ).populate("planToRead", "title coverPath");        
+        ).populate("planToRead", "title coverPath"); 
 
         console.log("Updated Profile:", profile);
 
