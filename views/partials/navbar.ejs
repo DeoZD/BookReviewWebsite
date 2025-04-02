@@ -7,7 +7,12 @@
         <a href="/">Home</a>
         <a href="/explorepage">Explore</a>
         <a href="/about">About</a>
-        <a href="/profile/">Profile</a>
+
+        <% if (userID) { %>
+          <a href="/profile/<%= userID %>">Profile</a>
+          <% } else { %>
+            <a href="/loginpage">Profile</a>
+          <% } %>
           
           <% if (userID) { %>
           <button  class="account-btn"><a href="/logout">Log out</a></button>
