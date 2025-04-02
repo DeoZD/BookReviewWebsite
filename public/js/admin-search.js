@@ -11,9 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 document.getElementById("searchButton").addEventListener("click", () => {
-  const searchInput = document
-    .getElementById("searchInput")
-    .value.toLowerCase();
+  const searchInput = document.getElementById("searchInput").value.toLowerCase();
 
   const filteredBooks = booksData.filter((book) => {
     const matchesSearch = book.title.toLowerCase().includes(searchInput);
