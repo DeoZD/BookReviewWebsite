@@ -56,7 +56,7 @@ exports.postReview = async (req, res) => {
 
         
         const newReview = new Review({
-            userID: user.userID,
+            userID: userId,
             username: user.username,
             profilePic: user.profilePic || "/assets/user.png",
             olid,
@@ -86,4 +86,28 @@ exports.deleteReview = async (req, res) => {
         console.error("Error deleting review:", error);
         res.status(500).json({ message: "Server error" });
     }
+};
+
+exports.editReview = async (req, res) => {
+    try {
+        console.log("editing review");
+        const { content, userScore } = req.body;
+        const reviewId = req.params.reviewId;
+
+        const review = await Review.findByIdAndUpdate(reviewId, 
+            { content, userScore }, 
+            { new: true }
+        );
+
+        if (!review) {
+            return res.status(404).json({ message: "Review not found." });
+        }
+
+        res.json({ message: "Review updated successfully", review });
+    } catch (error) {
+        console.error("Error editing review:", error);
+        res.status(500).json({ message: "Error updating review", error });
+    }
+
+    
 };

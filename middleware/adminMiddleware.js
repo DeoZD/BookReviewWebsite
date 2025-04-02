@@ -3,6 +3,5 @@ module.exports = (req, res, next) => {
         next(); 
     } else {
         res.status(403).json({ message: "Forbidden. Admin access required." });
-        res.redirect('/loginpage');
     }
 };
