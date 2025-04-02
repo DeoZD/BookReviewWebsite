@@ -59,7 +59,7 @@ exports.getBookInfo = async (req, res) => {
         await book.save();
     }
     
-    res.render('bookpage', {userID: req.session.userID ,book});
+    res.render('bookpage', {userID: req.session.userID ,  isAdmin: req.session.isAdmin, book});
     }catch (error) {
         console.error("Error fetching book data:", error);
         res.status(500).send("Error loading book info");

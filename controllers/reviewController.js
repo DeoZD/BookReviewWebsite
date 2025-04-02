@@ -41,14 +41,22 @@ exports.postReview = async (req, res) => {
     try {
         const { olid, content, userScore } = req.body;
 
-        const user = await User.findOne({ userID });
+        const userId = req.session.userID;
+        console.log(userId);
 
+        if (!userId) {
+            return res.status(401).json({ message: "User not logged in." });
+        }
+
+        const user = await User.findById(userId);
         
         if (!user) {
             return res.status(400).json({ message: "user not found." });
         }
 
+        
         const newReview = new Review({
+            userID: user.userID,
             username: user.username,
             profilePic: user.profilePic || "/assets/user.png",
             olid,

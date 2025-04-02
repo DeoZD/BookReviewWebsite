@@ -26,6 +26,7 @@
                 </td>
                 <td>
                     <div id="page-content">
+                        <% if (isAdmin) { %>
                         <div class="info-panel">
                             <div class="book-info">
                                 <h2 id="title" class="title" contenteditable="true"><%= book.title %></h2>
@@ -43,7 +44,22 @@
                         <br>
                             <button  id="saveButton">Save Edit</button>
                             <button id="delete-book">Delete Book</button>
-
+                        <% } else { %>
+                            <div class="info-panel">
+                                <div class="book-info">
+                                    <h2 id="title" class="title"><%= book.title %></h2>
+                                    <h3 id="author" class="author"><%= book.authors %></h3>
+                                    <h2>Reader Score:</h2>
+                                    <div class="stat-box">
+                                        <div class="score-rating">
+                                            <span id="rating"></span><%= book.score%>/5
+                                        </div>
+                                    </div>
+                                    <h2>Summary</h2>
+                                    <span id="summary" ><%= book.summary %></span>
+                                </div>
+                            </div>
+                        <% }  %>      
                         
                         <div class="reviews-panel">
 

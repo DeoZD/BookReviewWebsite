@@ -12,3 +12,8 @@ exports.getRandomBooks = async (req, res) => {
         res.status(500).send("Error loading random books");
     }
 };
+
+exports.getAbout = (req, res) => {
+    const userID = req.session.userID || null;
+    res.render('aboutPage', { userID });
+};

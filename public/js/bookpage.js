@@ -21,7 +21,7 @@ function displayComments(reviews) {
         // Username + User ID
         let usernameSpan = document.createElement("span");
         usernameSpan.classList.add("username");
-        usernameSpan.innerHTML = `<b>${review.username} (@${review.userID})</b>`;
+        usernameSpan.innerHTML = `<b>${review.username}</b>`;
 
         // Review text
         let reviewParagraph = document.createElement("p");
@@ -81,17 +81,16 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log("form submitted");
         console.log(olid);
         
-        const userID = "admin_master";
         const userScore =  document.getElementById("user-rating").value;
         const content = document.getElementById("user-review").value;
         
-        console.log("Submitting review:", { olid, userID, content, userScore });
+        //console.log("Submitting review:", { olid, content, userScore });
 
 
         const res = await fetch("/reviews/reviews", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ olid, userID, content, userScore})
+            body: JSON.stringify({ olid, content, userScore})
         });
 
         if (res.ok) {

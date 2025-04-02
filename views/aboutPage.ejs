@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Betterbookd</title>
+        <link rel="stylesheet" href="/styles/global.css">
+        <link rel="stylesheet" href="/styles/about.css" />
+        <link rel="icon" type="image/x-icon" href="assets/betterbookd-logo.png">
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+        </style>
+    </head>
+
+    <body>
+        <%-include('partials/navbar')%>
+
+        <div class="about-container">
+            <h1>About Betterbookd</h1>
+            <p>Welcome to Betterbookd! A website where users can explore books, leave reviews, and keep track of their reading lists.</p>
+            <h2>About the Website's creators</h2>
+            <ul>
+            <li>Diamante</li>
+            <li>Namuag</li>
+            <li>Rapadas</li>
+            <li>Tan</li>
+            </ul>
+            
+            <h2>This website uses the following dependencies:</h2>
+            <ul>
+                <li>axios@1.8.1</li>
+                <li>bcryptjs@3.0.2</li>
+                <li>cookie-parser@1.4.7</li>
+                <li>ejs@3.1.10</li>
+                <li>express-session@1.18.1</li>
+                <li>express@4.21.2</li>
+                <li>method-override@3.0.0</li>
+                <li>mongoose@8.12.1</li>
+                <li>passport-local@1.0.0</li>
+                <li>passport@0.7.0</li>
+                <li>uuid@11.1.0</li>
+            </ul>
+
+            
+        </div>
+        
+        <%-include('partials/footer')%>
+    </body>
+</html>

@@ -1,0 +1,34 @@
+.about-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.about-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.about-container h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1px;
+}
+
+.about-container p {
+    font-size: 1.2rem;
+    max-width: 600px;
+}
+
+.about-container ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.about-container ul li {
+    font-size: 1.1rem;
+    margin: 5px 0;
+}
