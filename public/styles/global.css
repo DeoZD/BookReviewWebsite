@@ -145,3 +145,7 @@
   footer .copyright {
     margin: 0;
   }
+
+  .redirect:hover {
+    color:blue;
+  }
