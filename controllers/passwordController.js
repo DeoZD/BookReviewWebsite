@@ -18,13 +18,18 @@ exports.signup = async (req, res) => {
         const newUser = new User({ username: username, password: password, email: email });
         await newUser.save();
 
+        console.log("New User:", newUser); 
+
         const objectID = newUser._id;
-        const userID = objectID.toString();
+        const newUserID = objectID.toString();
 
         const newProfile = new Profile({ user: objectID });
         await newProfile.save();
+        const profileURL = '/profile/' + newUserID;
 
-        res.json({ message: "Signup successful.", redirectURL: `/profile/${userID}` });
+        req.session.userID = objectID;
+
+        res.json({ message: "Signup successful.", redirectURL: profileURL });
     } catch (error) {
         console.error("Signup error:", error);
         res.status(500).json({ message: "Error signing up." });
@@ -54,11 +59,11 @@ exports.postlogin = async (req, res) => {
             return res.status(400).json({ message: "Wrong Password" });
         }
 
-       console.log("Logging in...")
+        console.log("Logging in...")
         req.session.userID = user._id;
         req.session.username = user.username;
         req.session.isAuthenticated = true;
-        req.session.isAdmin = user.isAdmin;
+ 
         res.json({ redirectURL: `/profile/${user._id}`, userID: user._id, isAuthenticated: true, });
 
     } catch (error) {
