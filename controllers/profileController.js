@@ -43,10 +43,10 @@ exports.showProfilePage = async (req, res) => {
             { new: true, upsert: true }
         ).populate("planToRead", "title coverPath");             
 
-        const reviews = await Review.find({ userID: user.userID }).lean();
-        const reviewCount = reviews.length;
 
-        console.log("Fetched Reviews Before Processing:", reviews);
+        const reviews = await Review.find({ userID: user._id.toString() }).lean();
+        const reviewCount = reviews.length;
+        console.log("Fetched Reviews:", reviews);
 
         const reviewDetails = await Promise.all(
             reviews.map(async (review) => {
@@ -54,8 +54,6 @@ exports.showProfilePage = async (req, res) => {
                 return { ...review, book };
             })
         );
-
-        console.log("Fetched Reviews with Book Data:", reviewDetails);
 
         const books = await Book.find({}, "title _id coverPath").lean();
         const planToReadBooks = profile.planToRead || [];
@@ -123,23 +121,21 @@ exports.addToPlanToRead = async (req, res) => {
 
 exports.removeFromPlanToRead = async (req, res) => {
     try {
-        const userId = req.params.id;
-        const bookId = req.params.bookId;
+        const { id: userId, bookId } = req.params;
 
         const profile = await Profile.findOneAndUpdate(
             { user: userId },
-            { $pull: { planToRead: bookId } }, 
+            { $pull: { planToRead: bookId } },
             { new: true }
-        );
+        ).populate("planToRead", "title coverPath");
 
         if (!profile) {
-            return res.status(404).json({ message: "Profile not found" });
+            return res.status(404).json({ message: "Profile not found." });
         }
 
-        res.status(200).json({ message: "Book removed from Plan to Read", profile });
+        res.status(200).json({ message: "Book removed successfully", profile });
     } catch (error) {
         console.error("Error removing book:", error);
-        res.status(500).json({ message: "Error removing book" });
+        res.status(500).json({ message: "Error removing book from plan to read" });
     }
 };
-
