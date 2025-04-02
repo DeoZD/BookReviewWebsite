@@ -118,9 +118,22 @@
               />
               <h2 class="title"><%= book.title %></h2>
             </div>
-            <button class="btn-remove" data-book-id="<%= book._id %>">
+            <button id="remove-dialog-button" data-book-id="<%= book._id %>">
               Remove
             </button>
+
+            <dialog id="remove-dialog">
+              <div class="header">
+                <h2>Remove Book</h2>
+              </div>
+
+              <p>Are you sure you want to remove <%= book.title %>?</p>
+
+              <div class="actions">
+                <button id="cancel-remove-button">Cancel</button>
+                <button id="confirm-remove-button">Remove</button>
+              </div>
+            </dialog>
           </div>
           <% }); %>
         </div>

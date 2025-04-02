@@ -15,7 +15,8 @@ footer {
   margin-top: auto;
 }
 
-.btn-remove {
+.btn-remove,
+#remove-dialog-button {
   background-color: var(--color-red);
 }
 
@@ -145,4 +146,24 @@ footer {
 
 .not-found-container h2 {
   font-size: 2rem;
+}
+
+#remove-dialog {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border-width: 0.1rem;
+}
+
+#remove-dialog h2 {
+  margin: 0;
+  margin-bottom: 1rem;
+}
+
+#remove-dialog .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+#confirm-remove-button {
+  background-color: var(--color-red);
 }
