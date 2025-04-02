@@ -31,6 +31,9 @@
                             <button type="submit">Save</button>
                         </form>
                     <% } %>
+                    <% if (user.role.toString() === "admin") { %>
+                        <a href="/admin/explorepage"><button id="admin-btn">Explore as Admin</button></a>
+                    <% } %>
                     <div class="profile-stats">
                         <span><b>Books Reviewed:</b> <%= reviewCount %></span>
                         <span><b>Pending Reads:</b> <%= profile.planToRead.length %></span>
@@ -62,16 +65,10 @@
             <div class="section-title"><b>Plan to Read:</b></div>
             <div class="pending-books">
                 <form class="add-to-plan-form" data-user-id="<%= user._id %>">
-                    <select name="bookID" id="book-select">
-                        <% if (books && books.length) { %>
-                            <% books.forEach(book => { %>
-                                <option value="<%= book._id %>"><%= book.title %></option>
-                            <% }) %>
-                        <% } else { %>
-                            <option disabled>No books available</option>
-                        <% } %>                        
-                    </select>
-                    <button type="submit">Add to Plan</button>
+                    <input type="text" id="book-search" placeholder="Search for a book..." autocomplete="off">
+                    <ul id="search-results" class="search-results"></ul>
+                    <input type="hidden" name="bookID" id="selected-book-id">
+                    <button type="submit" disabled>Add to Plan</button>
                 </form>                               
                 <% profile.planToRead.forEach(book => { %>
                     <div class="book-card">
@@ -81,15 +78,14 @@
                     </div>
                 <% }) %>                
             </div>
-            
-        </div>
+        </div>        
     </div>
 
     <%- include('partials/footer') %>
 
     <script>
-        const bookSelect = document.getElementById("book-select");
-        console.log("Available options:", bookSelect.options);
+        // const bookSelect = document.getElementById("book-select");
+        // console.log("Available options:", bookSelect.options);
 
         function toggleReview(reviewId) {
             document.getElementById(reviewId).classList.toggle("active");
@@ -104,40 +100,60 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            const addToPlanForm = document.querySelector(".add-to-plan-form");
+            const searchInput = document.getElementById("book-search");
+            const resultsList = document.getElementById("search-results");
+            const bookIdInput = document.getElementById("selected-book-id");
+            const submitButton = document.querySelector(".add-to-plan-form button");
 
-            if (addToPlanForm) {
-                addToPlanForm.addEventListener("submit", async (event) => {
-                    event.preventDefault();
-                    console.log("Form submitted!"); 
+            async function fetchBooks(query) {
+                if (query.length < 2) {
+                    resultsList.innerHTML = "";
+                    return;
+                }
 
-                    const userId = addToPlanForm.getAttribute("data-user-id");
-                    const formData = new FormData(addToPlanForm);
-                    const bookID = formData.get("bookID");
+                try {
+                    const response = await fetch(`/bookpage/search?q=${encodeURIComponent(query)}`);
+                    const books = await response.json();
 
-                    console.log("Selected bookID:", bookID); 
+                    console.log("Fetched Books:", books); // Debugging line
 
-                    try {
-                        const response = await fetch(`/profile/${userId}/plan-to-read`, {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ bookID })
-                        });
-
-                        const data = await response.json();
-                        console.log("Server response:", data); 
-
-                        if (response.ok) {
-                            alert("Book added to Plan to Read!");
-                            location.reload(); 
-                        } else {
-                            alert(data.message || "Error adding book.");
-                        }
-                    } catch (error) {
-                        console.error("Error:", error);
+                    if (books.length === 0) {
+                        resultsList.innerHTML = `<li class="no-results">No results found</li>`;
+                        return;
                     }
-                });
+
+                    resultsList.innerHTML = books.map(book => 
+                        `<li class="search-item" data-id="${book._id}" data-title="${book.title}">
+                            <img src="${book.coverPath || '/assets/placeholder.jpg'}" class="search-thumbnail">
+                            <span>${book.title}</span>
+                        </li>`
+                    ).join("");
+
+                    resultsList.style.display = "block";  
+                } catch (error) {
+                    console.error("Error fetching book suggestions:", error);
+                }
             }
+
+            searchInput.addEventListener("input", () => {
+                fetchBooks(searchInput.value.trim());
+            });
+
+            resultsList.addEventListener("click", (event) => {
+                const selectedItem = event.target.closest(".search-item");
+                if (selectedItem) {
+                    searchInput.value = selectedItem.dataset.title;
+                    bookIdInput.value = selectedItem.dataset.id;
+                    resultsList.innerHTML = ""; 
+                    submitButton.removeAttribute("disabled");
+                }
+            });
+
+            document.addEventListener("click", (event) => {
+                if (!searchInput.contains(event.target) && !resultsList.contains(event.target)) {
+                    resultsList.style.display = "none"; 
+                }
+            });
         });
     </script>
 </body>

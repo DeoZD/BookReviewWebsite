@@ -13,5 +13,23 @@ router.put("/update-book/:olid",adminMiddleware, bookpageController.updateBook);
 
 router.delete("/:olid", adminMiddleware,bookpageController.deleteBook);
 
+router.get("/search", async (req, res) => {
+    const query = req.query.q;
+    if (!query) return res.json([]);
+
+    try {
+        const books = await Book.find(
+            { title: new RegExp(query, "i") }, 
+            "title _id coverPath"
+        ).limit(5);
+
+        res.json(books);
+    } catch (error) {
+        console.error("Error searching books:", error);
+        res.status(500).json([]);
+    }
+});
+
+
 module.exports = router;
  

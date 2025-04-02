@@ -27,7 +27,8 @@ exports.showProfilePage = async (req, res) => {
     try {
         let userId = req.session.userID;
         if (!userId) {
-            return res.status(400).send("User ID is required.");
+            res.redirect("/loginpage");
+            return;
         }
 
         const user =  await User.findById(userId);

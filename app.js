@@ -37,6 +37,7 @@ app.use("/explorepage", exploreRoutes);
 const bookRoutes = require('./routes/bookpageRoute')
 app.use('/', bookRoutes)
 
+app.use("/bookpage", require("./routes/bookpageRoute"));
 
 const reviewRoutes = require("./routes/reviewRoute");
 app.use("/reviews", reviewRoutes)
