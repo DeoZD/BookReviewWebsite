@@ -39,7 +39,7 @@ exports.getReviews = async (req, res) => {
 exports.postReview = async (req, res) => {
     console.log("POST request received:", req.body);
     try {
-        const { olid, userID, content, userScore } = req.body;
+        const { olid, content, userScore } = req.body;
 
         const user = await User.findOne({ userID });
 
@@ -49,7 +49,6 @@ exports.postReview = async (req, res) => {
         }
 
         const newReview = new Review({
-            userID: user.userID,
             username: user.username,
             profilePic: user.profilePic || "/assets/user.png",
             olid,

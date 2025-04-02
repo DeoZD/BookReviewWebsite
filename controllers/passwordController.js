@@ -72,7 +72,12 @@ exports.postlogin = async (req, res) => {
 };
 
 exports.logout = (req, res) => {
-    req.logout(() => {
-        res.redirect("/login");
+    req.session.destroy((err) => {
+        if (err) {
+            console.error("Error logging out:", err);
+            return res.status(500).json({ message: "Error logging out" });
+        }
+        res.clearCookie("connect.sid"); 
+        res.redirect("/login"); 
     });
 };

@@ -52,16 +52,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (logoutBtn) {
         logoutBtn.addEventListener("click", async function(event) {
-            event.preventDefault();  // Prevent the default button behavior
+            
+            event.preventDefault(); 
+            
             console.log("logging out...")
+            
             try {
                 const response = await fetch("/logout", {
                     method: "GET",
                 });
 
                 if (response.ok) {
-                    // Redirect to homepage or login page after successful logout
-                    window.location.href = "/";  // Or you can redirect to the login page
+                    window.location.href = "/"; 
                 } else {
                     alert("Failed to log out.");
                 }

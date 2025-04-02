@@ -8,9 +8,9 @@ const adminMiddleware = require("../middleware/adminMiddleware");
 
 router.get("/:olid", reviewController.getReviews);
 
-router.post("/:olid",  authMiddleware,reviewController.postReview);
+router.post("/:olid",  authMiddleware, reviewController.postReview);
 
-router.delete("/:id", adminMiddleware,reviewController.deleteReview);  
+router.delete("/:id", adminMiddleware, reviewController.deleteReview);  
 
 router.get("/profile/:id", profileController.showProfilePage);
 
