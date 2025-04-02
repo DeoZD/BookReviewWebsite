@@ -86,25 +86,42 @@ addBookForm.addEventListener("submit", (event) => {
 document.addEventListener("DOMContentLoaded", () => {
   const bookList = document.getElementById("bookList");
 
-  bookList.addEventListener("click", async (event) => {
-    if (event.target.classList.contains("btn-remove")) {
-      const bookId = event.target.getAttribute("data-book-id");
-      try {
-        const response = await fetch(
-          `http://localhost:3000/admin/books/${bookId}`,
-          {
-            method: "DELETE",
-          }
-        );
+  bookList.addEventListener("click", (event) => {
+    if (event.target.id === "remove-dialog-button") {
+      const removeDialog = event.target.nextElementSibling;
+      removeDialog.showModal();
 
-        if (response.ok) {
-          event.target.closest(".book-item").remove();
-        } else {
-          console.error("Failed to remove book");
+      const bookId = event.target.getAttribute("data-book-id");
+      const confirmRemoveButton = removeDialog.querySelector(
+        "#confirm-remove-button"
+      );
+      const cancelRemoveButton = removeDialog.querySelector(
+        "#cancel-remove-button"
+      );
+
+      confirmRemoveButton.onclick = async () => {
+        try {
+          const response = await fetch(
+            `http://localhost:3000/admin/books/${bookId}`,
+            {
+              method: "DELETE",
+            }
+          );
+
+          if (response.ok) {
+            event.target.closest(".book-item").remove();
+            removeDialog.close();
+          } else {
+            console.error("Failed to remove book");
+          }
+        } catch (error) {
+          console.error("Error:", error);
         }
-      } catch (error) {
-        console.error("Error:", error);
-      }
+      };
+
+      cancelRemoveButton.onclick = () => {
+        removeDialog.close();
+      };
     }
   });
 });
