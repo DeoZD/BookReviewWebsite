@@ -5,12 +5,13 @@ const profileController = require("../controllers/profileController");
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
 
-
 router.get("/:olid", reviewController.getReviews);
 
-router.post("/:olid",  authMiddleware, reviewController.postReview);
+router.post("/reviews", authMiddleware, reviewController.postReview);
 
-router.delete("/:id", adminMiddleware, reviewController.deleteReview);  
+router.put("/reviews/:id", authMiddleware, reviewController.editReview);
+
+router.delete("/:id", authMiddleware, reviewController.deleteReview);
 
 router.get("/profile/:id", profileController.showProfilePage);
 
