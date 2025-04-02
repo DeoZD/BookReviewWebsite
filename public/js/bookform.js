@@ -66,7 +66,11 @@ addBookForm.addEventListener("submit", (event) => {
   const formData = new FormData(addBookForm);
   const formDataJson = Object.fromEntries(formData.entries());
 
-  fetch("http://localhost:3000/admin/books", {
+  const url = window.location.hostname === "localhost"
+    ? `http://localhost:3000/admin/books`
+    : `https://betterbookd.onrender.com/admin/books`;
+  
+  fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -101,9 +105,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       confirmRemoveButton.onclick = async () => {
         try {
-          const response = await fetch(
-            `http://localhost:3000/admin/books/${bookId}`,
-            {
+          const url = window.location.hostname === "localhost"
+            ? `http://localhost:3000/admin/books/${bookId}`
+            : `https://betterbookd.onrender.com/admin/books/${bookId}`;
+          
+          const response = await fetch(url, {
               method: "DELETE",
             }
           );
