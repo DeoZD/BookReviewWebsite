@@ -11,14 +11,15 @@ function displayComments(reviews) {
 
     reviewList.innerHTML = "";
     const userReview = reviews.find(review => review.userID === userID && review.olid === olid);
+    
     const reviewContent = document.getElementById("user-review");
     const userRating = document.getElementById("user-rating");
 
     if (userReview) {
         reviewContent.value = userReview.content;
         userRating.value = userReview.userScore;
-        submitButton.innerText = "Update Review";  
-        submitButton.dataset.reviewId = userReview._id;  
+        submitButton.disabled = true;
+        submitButton.dataset.reviewId = userReview._id; 
     }
 
     reviews.forEach(review => {
@@ -63,8 +64,8 @@ function displayComments(reviews) {
                 if (res.ok) {
                     console.log("Review deleted successfully!");
                     submitButton.removeAttribute("data-reviewId");
+                    submitButton.disabled = false;
                     reviewDiv.remove();
-                    await loadComments();
                 } else {
                     console.error("Failed to delete review.");
                 }
@@ -100,23 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const reviewId = submitButton.dataset.reviewId; 
         const olid = document.getElementById("olid").textContent;
 
-        if (reviewId) {
-            console.log("Editing review with ID:", reviewId);
-            const res = await fetch(`/reviews/${reviewId}`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ content, userScore })
-            });
 
-            if (res.ok) {
-                alert("Review updated successfully!");
-                submitButton.innerText = "Submit Review";  
-                submitButton.removeAttribute("data-reviewId");  
-                await loadComments();
-            } else {
-                console.error("Failed to update review.");
-            }
-        } else {
             console.log("Submitting new review");
             const res = await fetch("/reviews/reviews", {
                 method: "POST",
@@ -130,12 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 console.error("Failed to submit review.");
             }
-        }
 
-        // Reset the form after submission or edit
-        document.getElementById("user-review").value = "";
-        document.getElementById("user-rating").value = "";
-        submitButton.innerText = "Submit Review"; 
     });
 
     document.getElementById("delete-book").addEventListener("click", async () => {
@@ -168,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         console.log("Saving updated book:", updatedBook);
         const olid = updatedBook.olid;
+
         try {
             const res = await fetch(`/update-book/${olid}`, {
                 method: "PUT",

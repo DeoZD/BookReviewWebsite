@@ -67,6 +67,8 @@ exports.getBookInfo = async (req, res) => {
 };
 
 exports.updateBook = async (req, res) => {
+
+    console.log("UPDATING BOOK");
     try {
         const { olid } = req.params;
         console.log("Updating book with OLID:", olid);

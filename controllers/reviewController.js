@@ -5,7 +5,7 @@ const Book = require("../models/Book");
 
 exports.getReviews = async (req, res) => {
     try {
-        //console.log("getting reviews...");
+        console.log("getting reviews...");
         const olid = req.params.olid;
         const reviews = await Review.find({ olid }).sort({ createdAt: -1 });
         //console.log("Fetched reviews:", reviews);
@@ -76,7 +76,7 @@ exports.postReview = async (req, res) => {
 
 exports.deleteReview = async (req, res) => {
     try {
-        //console.log("deleting " + req.params.id)
+        console.log("deleting " + req.params.id)
         const review = await Review.findByIdAndDelete(req.params.id);
         if (!review) {
             return res.status(404).json({ message: "Review not found" });
@@ -90,9 +90,10 @@ exports.deleteReview = async (req, res) => {
 
 exports.editReview = async (req, res) => {
     try {
-        console.log("editing review");
         const { content, userScore } = req.body;
-        const reviewId = req.params.reviewId;
+        const reviewId = req.params.id;
+        console.log("Incoming PUT request for review ID:", reviewId);
+
 
         const review = await Review.findByIdAndUpdate(reviewId, 
             { content, userScore }, 

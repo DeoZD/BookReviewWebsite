@@ -9,7 +9,7 @@ router.get("/:olid", reviewController.getReviews);
 
 router.post("/reviews", authMiddleware, reviewController.postReview);
 
-router.put("/reviews/:id", authMiddleware, reviewController.editReview);
+router.put("/reviews/:ReviewID", authMiddleware,  reviewController.editReview);
 
 router.delete("/:id", authMiddleware, reviewController.deleteReview);
 
